@@ -1,0 +1,33 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> dsh-durable@0.1.0 test:pack
+> npm run build && node tests/packed.mjs
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> dsh-durable@0.1.0 build
+> tsc -p tsconfig.json
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+{
+  "package": "dsh-durable",
+  "version": "0.1.0",
+  "files": [
+    "README.md",
+    "cordis.patch.yml",
+    "dist/index.d.ts",
+    "dist/index.js",
+    "dist/projection.d.ts",
+    "dist/projection.js",
+    "docs/engineering-report.md",
+    "docs/recovery-extension.md",
+    "icon.svg",
+    "locale/en.json",
+    "locale/zh.json",
+    "package.json"
+  ],
+  "sha512": "sha512-WmDHlBmb6JrR+4j8vqo+0nlC+qqcj6iycYSlgzFYZcY5qo6h1bmMnJu/7QfQTcV0ETpDmYMvGJvfOci2b9HZ4g==",
+  "loadedFromTarball": true,
+  "serviceRead": true,
+  "unloaded": true
+}

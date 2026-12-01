@@ -1,0 +1,386 @@
+{
+  "events": [
+    {
+      "type": "agent/inbox/spliced",
+      "seq": 0,
+      "time": 1796118778092,
+      "data": {
+        "target": "next-turn",
+        "start": 0,
+        "inserted": [
+          {
+            "source": {
+              "kind": "user"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "control"
+              }
+            ],
+            "role": "user",
+            "id": "6a118d42-eb31-424e-b396-3066bbdd16bf"
+          }
+        ]
+      }
+    },
+    {
+      "type": "turn/start",
+      "seq": 1,
+      "time": 1796118778093,
+      "data": {
+        "turn": 1
+      }
+    },
+    {
+      "type": "agent/inbox/spliced",
+      "seq": 2,
+      "time": 1796118778093,
+      "data": {
+        "target": "next-turn",
+        "start": 0,
+        "removedCount": 1,
+        "inserted": []
+      }
+    },
+    {
+      "type": "step/start",
+      "seq": 3,
+      "time": 1796118778096,
+      "data": {
+        "turn": 1,
+        "step": 1
+      }
+    },
+    {
+      "type": "system/message",
+      "seq": 4,
+      "time": 1796118778097,
+      "data": {
+        "turn": 1,
+        "step": 1,
+        "message": {
+          "role": "system",
+          "content": [
+            {
+              "type": "text",
+              "text": "You are an AI agent powered by DeepSeek Harness."
+            }
+          ],
+          "source": {
+            "kind": "system-prompt",
+            "sections": [
+              {
+                "name": "harness:identity",
+                "order": -1000,
+                "state": "active",
+                "contentIndex": 0
+              }
+            ]
+          },
+          "id": "08e8b0e0-c0a4-4531-84b9-cb6c48aba964"
+        }
+      },
+      "surfaceOp": "append"
+    },
+    {
+      "type": "user/message",
+      "seq": 5,
+      "time": 1796118778097,
+      "data": {
+        "source": {
+          "kind": "user"
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "control"
+          }
+        ],
+        "role": "user",
+        "id": "6a118d42-eb31-424e-b396-3066bbdd16bf"
+      },
+      "surfaceOp": "append"
+    },
+    {
+      "type": "request/header",
+      "seq": 6,
+      "time": 1796118778097,
+      "data": {
+        "header": {
+          "config": {
+            "provider": "fixture",
+            "model": "scripted"
+          }
+        },
+        "reason": "initial"
+      }
+    },
+    {
+      "type": "request/context",
+      "seq": 7,
+      "time": 1796118778097,
+      "data": {
+        "provider": "fixture",
+        "model": "scripted"
+      }
+    },
+    {
+      "type": "assistant/attempt",
+      "seq": 8,
+      "time": 1796118778098,
+      "data": {
+        "turn": 1,
+        "step": 1,
+        "stream": [
+          {
+            "type": "chunk",
+            "time": 1796118778098,
+            "chunk": {
+              "type": "finish",
+              "reason": {
+                "kind": "error",
+                "failure": {
+                  "message": "fixture retry",
+                  "code": "SERVER"
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "agent/inbox/spliced",
+      "seq": 9,
+      "time": 1796118778099,
+      "data": {
+        "target": "next-step",
+        "start": 0,
+        "inserted": [
+          {
+            "source": {
+              "kind": "user"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "live steering"
+              }
+            ],
+            "role": "user",
+            "id": "304dc0fd-0b27-43d0-becb-da4dae717fad"
+          }
+        ]
+      }
+    },
+    {
+      "type": "assistant/message",
+      "seq": 10,
+      "time": 1796118778099,
+      "data": {
+        "turn": 1,
+        "step": 1,
+        "message": {
+          "role": "assistant",
+          "content": [
+            {
+              "type": "text",
+              "text": "ok"
+            }
+          ],
+          "source": {
+            "kind": "model",
+            "provider": "fixture",
+            "model": "scripted"
+          },
+          "id": "cdac6b72-1486-4fde-ae5f-7165d7d238a4"
+        },
+        "stream": [
+          {
+            "type": "chunk",
+            "time": 1796118778099,
+            "chunk": {
+              "type": "block-start",
+              "index": 0,
+              "blockType": "text"
+            }
+          },
+          {
+            "type": "text-chunks",
+            "time0": 1796118778099,
+            "index": 0,
+            "dt": [],
+            "texts": [
+              "ok"
+            ]
+          },
+          {
+            "type": "chunk",
+            "time": 1796118778099,
+            "chunk": {
+              "type": "block-end",
+              "index": 0,
+              "block": {
+                "type": "text",
+                "text": "ok"
+              }
+            }
+          },
+          {
+            "type": "chunk",
+            "time": 1796118778099,
+            "chunk": {
+              "type": "finish",
+              "reason": {
+                "kind": "stop"
+              }
+            }
+          }
+        ]
+      },
+      "surfaceOp": "append"
+    },
+    {
+      "type": "step/end",
+      "seq": 11,
+      "time": 1796118778100,
+      "data": {
+        "turn": 1,
+        "step": 1
+      }
+    },
+    {
+      "type": "agent/inbox/spliced",
+      "seq": 12,
+      "time": 1796118778100,
+      "data": {
+        "target": "next-step",
+        "start": 0,
+        "removedCount": 1,
+        "inserted": []
+      }
+    },
+    {
+      "type": "step/start",
+      "seq": 13,
+      "time": 1796118778100,
+      "data": {
+        "turn": 1,
+        "step": 2
+      }
+    },
+    {
+      "type": "user/message",
+      "seq": 14,
+      "time": 1796118778100,
+      "data": {
+        "source": {
+          "kind": "user"
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "live steering"
+          }
+        ],
+        "role": "user",
+        "id": "304dc0fd-0b27-43d0-becb-da4dae717fad"
+      },
+      "surfaceOp": "append"
+    },
+    {
+      "type": "assistant/message",
+      "seq": 15,
+      "time": 1796118778101,
+      "data": {
+        "turn": 1,
+        "step": 2,
+        "message": {
+          "role": "assistant",
+          "content": [
+            {
+              "type": "text",
+              "text": "ok"
+            }
+          ],
+          "source": {
+            "kind": "model",
+            "provider": "fixture",
+            "model": "scripted"
+          },
+          "id": "23972518-3292-4cdc-a658-d68ffc387780"
+        },
+        "stream": [
+          {
+            "type": "chunk",
+            "time": 1796118778101,
+            "chunk": {
+              "type": "block-start",
+              "index": 0,
+              "blockType": "text"
+            }
+          },
+          {
+            "type": "text-chunks",
+            "time0": 1796118778101,
+            "index": 0,
+            "dt": [],
+            "texts": [
+              "ok"
+            ]
+          },
+          {
+            "type": "chunk",
+            "time": 1796118778101,
+            "chunk": {
+              "type": "block-end",
+              "index": 0,
+              "block": {
+                "type": "text",
+                "text": "ok"
+              }
+            }
+          },
+          {
+            "type": "chunk",
+            "time": 1796118778101,
+            "chunk": {
+              "type": "finish",
+              "reason": {
+                "kind": "stop"
+              }
+            }
+          }
+        ]
+      },
+      "surfaceOp": "append"
+    },
+    {
+      "type": "step/end",
+      "seq": 16,
+      "time": 1796118778101,
+      "data": {
+        "turn": 1,
+        "step": 2
+      }
+    },
+    {
+      "type": "turn/end",
+      "seq": 17,
+      "time": 1796118778101,
+      "data": {
+        "turn": 1,
+        "reason": {
+          "kind": "completed"
+        }
+      }
+    }
+  ],
+  "retries": [
+    [
+      1,
+      1
+    ]
+  ]
+}

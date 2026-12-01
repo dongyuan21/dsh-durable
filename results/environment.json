@@ -1,0 +1,160 @@
+{
+  "observedUTC": "2026-12-01T09:53:47.668191+00:00",
+  "node": "v24.22.3",
+  "npm": "11.19.1",
+  "typescript": "Version 5.9.3",
+  "platform": "Linux",
+  "arch": "x86_64",
+  "git": "git version 2.56.1",
+  "officialRefs": [
+    "ref: refs/heads/master\tHEAD",
+    "841f76d3c51966375ebed9b25512ebce4ac02079\tHEAD",
+    "841f76d3c51966375ebed9b25512ebce4ac02079\trefs/tags/dsh-v0.2.3-alpha.3"
+  ],
+  "dshNpmTags": {
+    "next": "0.2.2-rc.5",
+    "latest": "0.2.2-rc.5",
+    "alpha": "0.2.3-alpha.3"
+  },
+  "repos": {
+    "dsh": {
+      "repository": "deepseek-ai/deepseek-harness",
+      "commit": "841f76d3c51966375ebed9b25512ebce4ac02079",
+      "clean": true
+    },
+    "pi-fork": {
+      "repository": "dongyuan21/pi-fork",
+      "commit": "55a08f5d8163dcf0ba2a2b1c238182c51708d079",
+      "clean": true
+    },
+    "pi-agent-note": {
+      "repository": "dongyuan21/pi-agent-note",
+      "commit": "5f4abd34d3d4d756e016b78bfbfe90d97cd9c7cf",
+      "clean": true
+    }
+  },
+  "publishedSourceParity": [
+    {
+      "source": "packages/core/agent-loop/src/index.ts",
+      "sha256": "071365ae33b62ca23d5c173ba89717519a0b97e235fedec79f1614d67dee35cb",
+      "publishedSha256": "071365ae33b62ca23d5c173ba89717519a0b97e235fedec79f1614d67dee35cb",
+      "identical": true
+    },
+    {
+      "source": "packages/core/agent-loop/src/agent.ts",
+      "sha256": "cdd0124aa36f995bad8bce7ccb1f7c8b7645f2c4a98b13678348847b94506041",
+      "publishedSha256": "cdd0124aa36f995bad8bce7ccb1f7c8b7645f2c4a98b13678348847b94506041",
+      "identical": true
+    },
+    {
+      "source": "packages/core/session/src/repair.ts",
+      "sha256": "c2835c920aba203c709e44686e55f43bb4d357ea59cfef3561c371b8ff115540",
+      "publishedSha256": "c2835c920aba203c709e44686e55f43bb4d357ea59cfef3561c371b8ff115540",
+      "identical": true
+    },
+    {
+      "source": "packages/core/tools/src/batch.ts",
+      "sha256": "7b3973c06bf2f5ea96e75340cd04e3c97adc623e9cd3deedfdbb6c8ec57a0cfb",
+      "publishedSha256": "7b3973c06bf2f5ea96e75340cd04e3c97adc623e9cd3deedfdbb6c8ec57a0cfb",
+      "identical": true
+    },
+    {
+      "source": "packages/session/session-checkpoint-policy/src/index.ts",
+      "sha256": "2b93aae29cfb0b5757656f4e2e54c21d2ab5c11c1bccaed014735ecb9685fe35",
+      "publishedSha256": "2b93aae29cfb0b5757656f4e2e54c21d2ab5c11c1bccaed014735ecb9685fe35",
+      "identical": true
+    }
+  ],
+  "packages": {
+    "@deepseek-ai/cordis-plugin-include": {
+      "version": "1.2.0-alpha.2",
+      "resolved": "https://registry.npmjs.org/@deepseek-ai/cordis-plugin-include/-/cordis-plugin-include-1.2.0-alpha.2.tgz",
+      "overridden": false
+    },
+    "@deepseek-ai/cordis-plugin-loader": {
+      "version": "1.2.0-alpha.2",
+      "resolved": "https://registry.npmjs.org/@deepseek-ai/cordis-plugin-loader/-/cordis-plugin-loader-1.2.0-alpha.2.tgz",
+      "overridden": false
+    },
+    "@deepseek-ai/cordis": {
+      "version": "4.2.0-alpha.2",
+      "resolved": "https://registry.npmjs.org/@deepseek-ai/cordis/-/cordis-4.2.0-alpha.2.tgz",
+      "overridden": false
+    },
+    "@deepseek-ai/dsh-agent-loop": {
+      "version": "0.2.3-alpha.3",
+      "resolved": "https://registry.npmjs.org/@deepseek-ai/dsh-agent-loop/-/dsh-agent-loop-0.2.3-alpha.3.tgz",
+      "overridden": false
+    },
+    "@deepseek-ai/dsh-agent": {
+      "version": "0.2.3-alpha.3",
+      "resolved": "https://registry.npmjs.org/@deepseek-ai/dsh-agent/-/dsh-agent-0.2.3-alpha.3.tgz",
+      "overridden": false
+    },
+    "@deepseek-ai/dsh-brand": {
+      "version": "0.2.3-alpha.3",
+      "resolved": "https://registry.npmjs.org/@deepseek-ai/dsh-brand/-/dsh-brand-0.2.3-alpha.3.tgz",
+      "overridden": false
+    },
+    "@deepseek-ai/dsh-llm": {
+      "version": "0.2.3-alpha.3",
+      "resolved": "https://registry.npmjs.org/@deepseek-ai/dsh-llm/-/dsh-llm-0.2.3-alpha.3.tgz",
+      "overridden": false
+    },
+    "@deepseek-ai/dsh-session-checkpoint-policy": {
+      "version": "0.2.3-alpha.3",
+      "resolved": "https://registry.npmjs.org/@deepseek-ai/dsh-session-checkpoint-policy/-/dsh-session-checkpoint-policy-0.2.3-alpha.3.tgz",
+      "overridden": false
+    },
+    "@deepseek-ai/dsh-session-persistence-jsonl": {
+      "version": "0.2.3-alpha.3",
+      "resolved": "https://registry.npmjs.org/@deepseek-ai/dsh-session-persistence-jsonl/-/dsh-session-persistence-jsonl-0.2.3-alpha.3.tgz",
+      "overridden": false
+    },
+    "@deepseek-ai/dsh-session-persistence": {
+      "version": "0.2.3-alpha.3",
+      "resolved": "https://registry.npmjs.org/@deepseek-ai/dsh-session-persistence/-/dsh-session-persistence-0.2.3-alpha.3.tgz",
+      "overridden": false
+    },
+    "@deepseek-ai/dsh-session-projection": {
+      "version": "0.2.3-alpha.3",
+      "resolved": "https://registry.npmjs.org/@deepseek-ai/dsh-session-projection/-/dsh-session-projection-0.2.3-alpha.3.tgz",
+      "overridden": false
+    },
+    "@deepseek-ai/dsh-session": {
+      "version": "0.2.3-alpha.3",
+      "resolved": "https://registry.npmjs.org/@deepseek-ai/dsh-session/-/dsh-session-0.2.3-alpha.3.tgz",
+      "overridden": false
+    },
+    "@deepseek-ai/dsh-system-prompt": {
+      "version": "0.2.3-alpha.3",
+      "resolved": "https://registry.npmjs.org/@deepseek-ai/dsh-system-prompt/-/dsh-system-prompt-0.2.3-alpha.3.tgz",
+      "overridden": false
+    },
+    "@deepseek-ai/dsh-tool-registry-native": {
+      "version": "0.2.3-alpha.3",
+      "resolved": "https://registry.npmjs.org/@deepseek-ai/dsh-tool-registry-native/-/dsh-tool-registry-native-0.2.3-alpha.3.tgz",
+      "overridden": false
+    },
+    "@deepseek-ai/dsh-tools": {
+      "version": "0.2.3-alpha.3",
+      "resolved": "https://registry.npmjs.org/@deepseek-ai/dsh-tools/-/dsh-tools-0.2.3-alpha.3.tgz",
+      "overridden": false
+    },
+    "@types/node": {
+      "version": "24.19.4",
+      "resolved": "https://registry.npmjs.org/@types/node/-/node-24.19.4.tgz",
+      "overridden": false
+    },
+    "typescript": {
+      "version": "5.9.3",
+      "resolved": "https://registry.npmjs.org/typescript/-/typescript-5.9.3.tgz",
+      "overridden": false
+    },
+    "zod": {
+      "version": "4.6.6",
+      "resolved": "https://registry.npmjs.org/zod/-/zod-4.6.6.tgz",
+      "overridden": false
+    }
+  }
+}
