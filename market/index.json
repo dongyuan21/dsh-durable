@@ -1,0 +1,40 @@
+{
+  "format": 1,
+  "title": {
+    "en": "DSH Durable",
+    "zh": "DSH Durable 会话恢复"
+  },
+  "plugins": [
+    {
+      "name": "@dongyuan21/dsh-durable",
+      "title": {
+        "en": "DSH Durable · Session recovery",
+        "zh": "DSH Durable · 会话恢复"
+      },
+      "description": {
+        "en": "Pi Durable-inspired crash recovery for DeepSeek Harness. Check tool receipts and continue in a text-only turn.",
+        "zh": "借鉴 Pi Durable，核对中断工具的业务回执，在原 DSH 会话中开启文本续接。"
+      },
+      "icon": "../icon.svg",
+      "author": "dongyuan21",
+      "homepage": "https://github.com/dongyuan21/dsh-durable#readme",
+      "repository": {
+        "url": "https://github.com/dongyuan21/dsh-durable"
+      },
+      "versions": [
+        {
+          "version": "0.1.2",
+          "publishTimestamp": 1796131555,
+          "engines": {
+            "dsh": "0.2.3-alpha.3"
+          },
+          "source": {
+            "type": "git",
+            "url": "https://github.com/dongyuan21/dsh-durable",
+            "commit": "dc31ebcc02c90fa14dc075196021b34f295091f5"
+          }
+        }
+      ]
+    }
+  ]
+}
