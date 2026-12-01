@@ -1,6 +1,6 @@
 {
   "name": "dsh-durable",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "type": "module",
   "description": "Verified, tool-guarded continuation of interrupted DeepSeek Harness sessions.",
@@ -24,7 +24,9 @@
     "locale",
     "icon.svg",
     "README.md",
-    "docs"
+    "docs",
+    "results/A*.json",
+    "results/B*.json"
   ],
   "dsh": {
     "bundle": {
@@ -33,7 +35,7 @@
   },
   "scripts": {
     "build": "tsc -p tsconfig.json",
-    "test": "npm run build && tsc -p tests/tsconfig.json && node --test tests/experiments.test.mjs",
+    "test": "npm run build && tsc -p tests/tsconfig.json && node --test tests/*.test.mjs",
     "test:pack": "npm run build && node tests/packed.mjs"
   },
   "peerDependencies": {

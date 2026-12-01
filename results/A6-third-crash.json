@@ -1,0 +1,3535 @@
+{
+  "crashes": [
+    {
+      "mode": "tool",
+      "marker": "effect-without-result",
+      "signal": "SIGKILL"
+    },
+    {
+      "mode": "admission-queue",
+      "marker": "continuation-claimed-before-step",
+      "signal": "SIGKILL"
+    },
+    {
+      "mode": "wake-claimed",
+      "marker": "third-turn-claimed-with-wake-marker-on-disk",
+      "signal": "SIGKILL",
+      "details": {
+        "claimedId": "b261b7c6-2089-465e-b15a-9ece5458d30b",
+        "markerId": "132cfb14-342e-47f1-a99d-660091fbc28d",
+        "pendingIds": [
+          "1ea43614-4a8f-4d6e-92dd-9d7fb31862fc",
+          "8dfe43e1-19a1-4eb6-a98e-cd5f9478c562",
+          "132cfb14-342e-47f1-a99d-660091fbc28d"
+        ]
+      }
+    }
+  ],
+  "snapshots": [
+    [
+      {
+        "type": "agent/inbox/spliced",
+        "seq": 0,
+        "time": 1796124723496,
+        "data": {
+          "target": "next-turn",
+          "start": 0,
+          "inserted": [
+            {
+              "source": {
+                "kind": "user"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "text": "fixture: complete the work"
+                }
+              ],
+              "role": "user",
+              "id": "fd1e60bb-ef35-474a-8769-759709936873"
+            }
+          ]
+        }
+      },
+      {
+        "type": "turn/start",
+        "seq": 1,
+        "time": 1796124723498,
+        "data": {
+          "turn": 1
+        }
+      },
+      {
+        "type": "agent/inbox/spliced",
+        "seq": 2,
+        "time": 1796124723499,
+        "data": {
+          "target": "next-turn",
+          "start": 0,
+          "removedCount": 1,
+          "inserted": []
+        }
+      },
+      {
+        "type": "step/start",
+        "seq": 3,
+        "time": 1796124723512,
+        "data": {
+          "turn": 1,
+          "step": 1
+        }
+      },
+      {
+        "type": "system/message",
+        "seq": 4,
+        "time": 1796124723514,
+        "data": {
+          "turn": 1,
+          "step": 1,
+          "message": {
+            "role": "system",
+            "content": [
+              {
+                "type": "text",
+                "text": "You are an AI agent powered by DeepSeek Harness."
+              }
+            ],
+            "source": {
+              "kind": "system-prompt",
+              "sections": [
+                {
+                  "name": "harness:identity",
+                  "order": -1000,
+                  "state": "active",
+                  "contentIndex": 0
+                }
+              ]
+            },
+            "id": "9177c623-a616-4bdb-ac8a-1817c9efe811"
+          }
+        },
+        "surfaceOp": "append"
+      },
+      {
+        "type": "user/message",
+        "seq": 5,
+        "time": 1796124723514,
+        "data": {
+          "source": {
+            "kind": "user"
+          },
+          "content": [
+            {
+              "type": "text",
+              "text": "fixture: complete the work"
+            }
+          ],
+          "role": "user",
+          "id": "fd1e60bb-ef35-474a-8769-759709936873"
+        },
+        "surfaceOp": "append"
+      },
+      {
+        "type": "request/header",
+        "seq": 6,
+        "time": 1796124723514,
+        "data": {
+          "header": {
+            "config": {
+              "provider": "fixture",
+              "model": "scripted"
+            },
+            "tools": [
+              {
+                "name": "change",
+                "description": "Experiment fixture change",
+                "parameters": {}
+              },
+              {
+                "name": "exclusive",
+                "description": "Experiment fixture exclusive",
+                "parameters": {}
+              },
+              {
+                "name": "fails",
+                "description": "Experiment fixture fails",
+                "parameters": {}
+              },
+              {
+                "name": "fast",
+                "description": "Experiment fixture fast",
+                "parameters": {}
+              },
+              {
+                "name": "read_probe",
+                "description": "Experiment fixture read_probe",
+                "parameters": {}
+              },
+              {
+                "name": "slow",
+                "description": "Experiment fixture slow",
+                "parameters": {}
+              }
+            ]
+          },
+          "reason": "initial"
+        }
+      },
+      {
+        "type": "request/context",
+        "seq": 7,
+        "time": 1796124723515,
+        "data": {
+          "provider": "fixture",
+          "model": "scripted"
+        }
+      },
+      {
+        "type": "assistant/message",
+        "seq": 8,
+        "time": 1796124723517,
+        "data": {
+          "turn": 1,
+          "step": 1,
+          "message": {
+            "role": "assistant",
+            "content": [
+              {
+                "type": "tool-call",
+                "id": "read_probe-id",
+                "name": "read_probe",
+                "arguments": "{}"
+              }
+            ],
+            "source": {
+              "kind": "model",
+              "provider": "fixture",
+              "model": "scripted"
+            },
+            "id": "b9c93fec-12a0-4dac-a7ca-9af84968859c"
+          },
+          "stream": [
+            {
+              "type": "chunk",
+              "time": 1796124723517,
+              "chunk": {
+                "type": "block-start",
+                "index": 0,
+                "blockType": "tool-call"
+              }
+            },
+            {
+              "type": "chunk",
+              "time": 1796124723517,
+              "chunk": {
+                "type": "block-end",
+                "index": 0,
+                "block": {
+                  "type": "tool-call",
+                  "id": "read_probe-id",
+                  "name": "read_probe",
+                  "arguments": "{}"
+                }
+              }
+            },
+            {
+              "type": "chunk",
+              "time": 1796124723517,
+              "chunk": {
+                "type": "finish",
+                "reason": {
+                  "kind": "tool-calls"
+                }
+              }
+            }
+          ]
+        },
+        "surfaceOp": "append"
+      },
+      {
+        "type": "tool/call",
+        "seq": 9,
+        "time": 1796124723518,
+        "data": {
+          "turn": 1,
+          "step": 1,
+          "callId": "read_probe-id",
+          "name": "read_probe",
+          "arguments": "{}"
+        }
+      },
+      {
+        "type": "tool/result",
+        "seq": 10,
+        "time": 1796124723521,
+        "data": {
+          "turn": 1,
+          "step": 1,
+          "message": {
+            "role": "tool",
+            "source": {
+              "kind": "tool",
+              "callId": "read_probe-id"
+            },
+            "toolCallId": "read_probe-id",
+            "content": [
+              {
+                "type": "text",
+                "text": "done"
+              }
+            ],
+            "isError": false,
+            "id": "1372b13b-d6f1-437b-8a04-54f5c97a6c54"
+          }
+        },
+        "sourceEventSeqs": [
+          9
+        ],
+        "surfaceOp": "append"
+      },
+      {
+        "type": "step/end",
+        "seq": 11,
+        "time": 1796124723522,
+        "data": {
+          "turn": 1,
+          "step": 1
+        }
+      },
+      {
+        "type": "step/start",
+        "seq": 12,
+        "time": 1796124723523,
+        "data": {
+          "turn": 1,
+          "step": 2
+        }
+      },
+      {
+        "type": "assistant/message",
+        "seq": 13,
+        "time": 1796124723525,
+        "data": {
+          "turn": 1,
+          "step": 2,
+          "message": {
+            "role": "assistant",
+            "content": [
+              {
+                "type": "tool-call",
+                "id": "change-id",
+                "name": "change",
+                "arguments": "{}"
+              }
+            ],
+            "source": {
+              "kind": "model",
+              "provider": "fixture",
+              "model": "scripted"
+            },
+            "id": "fefc1070-7696-4b15-9fbb-425e0bd4bec7"
+          },
+          "stream": [
+            {
+              "type": "chunk",
+              "time": 1796124723524,
+              "chunk": {
+                "type": "block-start",
+                "index": 0,
+                "blockType": "tool-call"
+              }
+            },
+            {
+              "type": "chunk",
+              "time": 1796124723524,
+              "chunk": {
+                "type": "block-end",
+                "index": 0,
+                "block": {
+                  "type": "tool-call",
+                  "id": "change-id",
+                  "name": "change",
+                  "arguments": "{}"
+                }
+              }
+            },
+            {
+              "type": "chunk",
+              "time": 1796124723524,
+              "chunk": {
+                "type": "finish",
+                "reason": {
+                  "kind": "tool-calls"
+                }
+              }
+            }
+          ]
+        },
+        "surfaceOp": "append"
+      },
+      {
+        "type": "tool/call",
+        "seq": 14,
+        "time": 1796124723525,
+        "data": {
+          "turn": 1,
+          "step": 2,
+          "callId": "change-id",
+          "name": "change",
+          "arguments": "{}"
+        }
+      }
+    ],
+    [
+      {
+        "type": "agent/inbox/spliced",
+        "seq": 0,
+        "time": 1796124723496,
+        "data": {
+          "target": "next-turn",
+          "start": 0,
+          "inserted": [
+            {
+              "source": {
+                "kind": "user"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "text": "fixture: complete the work"
+                }
+              ],
+              "role": "user",
+              "id": "fd1e60bb-ef35-474a-8769-759709936873"
+            }
+          ]
+        }
+      },
+      {
+        "type": "turn/start",
+        "seq": 1,
+        "time": 1796124723498,
+        "data": {
+          "turn": 1
+        }
+      },
+      {
+        "type": "agent/inbox/spliced",
+        "seq": 2,
+        "time": 1796124723499,
+        "data": {
+          "target": "next-turn",
+          "start": 0,
+          "removedCount": 1,
+          "inserted": []
+        }
+      },
+      {
+        "type": "step/start",
+        "seq": 3,
+        "time": 1796124723512,
+        "data": {
+          "turn": 1,
+          "step": 1
+        }
+      },
+      {
+        "type": "system/message",
+        "seq": 4,
+        "time": 1796124723514,
+        "data": {
+          "turn": 1,
+          "step": 1,
+          "message": {
+            "role": "system",
+            "content": [
+              {
+                "type": "text",
+                "text": "You are an AI agent powered by DeepSeek Harness."
+              }
+            ],
+            "source": {
+              "kind": "system-prompt",
+              "sections": [
+                {
+                  "name": "harness:identity",
+                  "order": -1000,
+                  "state": "active",
+                  "contentIndex": 0
+                }
+              ]
+            },
+            "id": "9177c623-a616-4bdb-ac8a-1817c9efe811"
+          }
+        },
+        "surfaceOp": "append"
+      },
+      {
+        "type": "user/message",
+        "seq": 5,
+        "time": 1796124723514,
+        "data": {
+          "source": {
+            "kind": "user"
+          },
+          "content": [
+            {
+              "type": "text",
+              "text": "fixture: complete the work"
+            }
+          ],
+          "role": "user",
+          "id": "fd1e60bb-ef35-474a-8769-759709936873"
+        },
+        "surfaceOp": "append"
+      },
+      {
+        "type": "request/header",
+        "seq": 6,
+        "time": 1796124723514,
+        "data": {
+          "header": {
+            "config": {
+              "provider": "fixture",
+              "model": "scripted"
+            },
+            "tools": [
+              {
+                "name": "change",
+                "description": "Experiment fixture change",
+                "parameters": {}
+              },
+              {
+                "name": "exclusive",
+                "description": "Experiment fixture exclusive",
+                "parameters": {}
+              },
+              {
+                "name": "fails",
+                "description": "Experiment fixture fails",
+                "parameters": {}
+              },
+              {
+                "name": "fast",
+                "description": "Experiment fixture fast",
+                "parameters": {}
+              },
+              {
+                "name": "read_probe",
+                "description": "Experiment fixture read_probe",
+                "parameters": {}
+              },
+              {
+                "name": "slow",
+                "description": "Experiment fixture slow",
+                "parameters": {}
+              }
+            ]
+          },
+          "reason": "initial"
+        }
+      },
+      {
+        "type": "request/context",
+        "seq": 7,
+        "time": 1796124723515,
+        "data": {
+          "provider": "fixture",
+          "model": "scripted"
+        }
+      },
+      {
+        "type": "assistant/message",
+        "seq": 8,
+        "time": 1796124723517,
+        "data": {
+          "turn": 1,
+          "step": 1,
+          "message": {
+            "role": "assistant",
+            "content": [
+              {
+                "type": "tool-call",
+                "id": "read_probe-id",
+                "name": "read_probe",
+                "arguments": "{}"
+              }
+            ],
+            "source": {
+              "kind": "model",
+              "provider": "fixture",
+              "model": "scripted"
+            },
+            "id": "b9c93fec-12a0-4dac-a7ca-9af84968859c"
+          },
+          "stream": [
+            {
+              "type": "chunk",
+              "time": 1796124723517,
+              "chunk": {
+                "type": "block-start",
+                "index": 0,
+                "blockType": "tool-call"
+              }
+            },
+            {
+              "type": "chunk",
+              "time": 1796124723517,
+              "chunk": {
+                "type": "block-end",
+                "index": 0,
+                "block": {
+                  "type": "tool-call",
+                  "id": "read_probe-id",
+                  "name": "read_probe",
+                  "arguments": "{}"
+                }
+              }
+            },
+            {
+              "type": "chunk",
+              "time": 1796124723517,
+              "chunk": {
+                "type": "finish",
+                "reason": {
+                  "kind": "tool-calls"
+                }
+              }
+            }
+          ]
+        },
+        "surfaceOp": "append"
+      },
+      {
+        "type": "tool/call",
+        "seq": 9,
+        "time": 1796124723518,
+        "data": {
+          "turn": 1,
+          "step": 1,
+          "callId": "read_probe-id",
+          "name": "read_probe",
+          "arguments": "{}"
+        }
+      },
+      {
+        "type": "tool/result",
+        "seq": 10,
+        "time": 1796124723521,
+        "data": {
+          "turn": 1,
+          "step": 1,
+          "message": {
+            "role": "tool",
+            "source": {
+              "kind": "tool",
+              "callId": "read_probe-id"
+            },
+            "toolCallId": "read_probe-id",
+            "content": [
+              {
+                "type": "text",
+                "text": "done"
+              }
+            ],
+            "isError": false,
+            "id": "1372b13b-d6f1-437b-8a04-54f5c97a6c54"
+          }
+        },
+        "sourceEventSeqs": [
+          9
+        ],
+        "surfaceOp": "append"
+      },
+      {
+        "type": "step/end",
+        "seq": 11,
+        "time": 1796124723522,
+        "data": {
+          "turn": 1,
+          "step": 1
+        }
+      },
+      {
+        "type": "step/start",
+        "seq": 12,
+        "time": 1796124723523,
+        "data": {
+          "turn": 1,
+          "step": 2
+        }
+      },
+      {
+        "type": "assistant/message",
+        "seq": 13,
+        "time": 1796124723525,
+        "data": {
+          "turn": 1,
+          "step": 2,
+          "message": {
+            "role": "assistant",
+            "content": [
+              {
+                "type": "tool-call",
+                "id": "change-id",
+                "name": "change",
+                "arguments": "{}"
+              }
+            ],
+            "source": {
+              "kind": "model",
+              "provider": "fixture",
+              "model": "scripted"
+            },
+            "id": "fefc1070-7696-4b15-9fbb-425e0bd4bec7"
+          },
+          "stream": [
+            {
+              "type": "chunk",
+              "time": 1796124723524,
+              "chunk": {
+                "type": "block-start",
+                "index": 0,
+                "blockType": "tool-call"
+              }
+            },
+            {
+              "type": "chunk",
+              "time": 1796124723524,
+              "chunk": {
+                "type": "block-end",
+                "index": 0,
+                "block": {
+                  "type": "tool-call",
+                  "id": "change-id",
+                  "name": "change",
+                  "arguments": "{}"
+                }
+              }
+            },
+            {
+              "type": "chunk",
+              "time": 1796124723524,
+              "chunk": {
+                "type": "finish",
+                "reason": {
+                  "kind": "tool-calls"
+                }
+              }
+            }
+          ]
+        },
+        "surfaceOp": "append"
+      },
+      {
+        "type": "tool/call",
+        "seq": 14,
+        "time": 1796124723525,
+        "data": {
+          "turn": 1,
+          "step": 2,
+          "callId": "change-id",
+          "name": "change",
+          "arguments": "{}"
+        }
+      },
+      {
+        "type": "tool/result",
+        "seq": 15,
+        "time": 1796124723525,
+        "data": {
+          "turn": 1,
+          "step": 2,
+          "message": {
+            "id": "interrupted-tool-result-change-id-15",
+            "role": "tool",
+            "toolCallId": "change-id",
+            "isError": true,
+            "source": {
+              "kind": "tool",
+              "callId": "change-id"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "The tool call was interrupted after it was recorded, but no result was durably recorded. Its outcome is unknown. Decide whether to retry from the tool semantics: retry only if the operation is read-only or idempotent; if it may have side effects, first verify external state or ask the user. Do not retry blindly."
+              }
+            ]
+          },
+          "error": {
+            "name": "ToolOutcomeUnknownError",
+            "code": "TOOL_OUTCOME_UNKNOWN"
+          }
+        },
+        "surfaceOp": "append",
+        "sourceEventSeqs": [
+          14
+        ]
+      },
+      {
+        "type": "step/end",
+        "seq": 16,
+        "time": 1796124723525,
+        "data": {
+          "turn": 1,
+          "step": 2
+        }
+      },
+      {
+        "type": "turn/end",
+        "seq": 17,
+        "time": 1796124723525,
+        "data": {
+          "turn": 1,
+          "reason": {
+            "kind": "interrupted"
+          }
+        }
+      },
+      {
+        "type": "session/end-seed",
+        "seq": 18,
+        "time": 1796124723757,
+        "data": {}
+      },
+      {
+        "type": "agent/inbox/spliced",
+        "seq": 19,
+        "time": 1796124723781,
+        "data": {
+          "target": "next-turn",
+          "start": 0,
+          "inserted": [
+            {
+              "source": {
+                "kind": "dsh-durable",
+                "interruptedTurn": 1,
+                "verified": [
+                  {
+                    "step": 2,
+                    "callId": "change-id",
+                    "outcome": "applied"
+                  }
+                ]
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Continue the interrupted task from the recorded history. Reply with text only.\nSummarize completed work and identify any remaining operations for the caller.\nRead-only verification of uncertain tool effects: [{\"step\":2,\"callId\":\"change-id\",\"outcome\":\"applied\"}]"
+                }
+              ],
+              "role": "user",
+              "id": "b261b7c6-2089-465e-b15a-9ece5458d30b"
+            }
+          ]
+        }
+      },
+      {
+        "type": "turn/start",
+        "seq": 20,
+        "time": 1796124723785,
+        "data": {
+          "turn": 2
+        }
+      },
+      {
+        "type": "agent/inbox/spliced",
+        "seq": 21,
+        "time": 1796124723785,
+        "data": {
+          "target": "next-turn",
+          "start": 0,
+          "removedCount": 1,
+          "inserted": []
+        }
+      },
+      {
+        "type": "agent/inbox/spliced",
+        "seq": 22,
+        "time": 1796124723788,
+        "data": {
+          "target": "next-turn",
+          "start": 0,
+          "inserted": [
+            {
+              "source": {
+                "kind": "user"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "text": "queued one"
+                }
+              ],
+              "role": "user",
+              "id": "1ea43614-4a8f-4d6e-92dd-9d7fb31862fc"
+            }
+          ]
+        }
+      },
+      {
+        "type": "agent/inbox/spliced",
+        "seq": 23,
+        "time": 1796124723788,
+        "data": {
+          "target": "next-turn",
+          "start": 1,
+          "inserted": [
+            {
+              "source": {
+                "kind": "user"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "text": "queued two"
+                }
+              ],
+              "role": "user",
+              "id": "8dfe43e1-19a1-4eb6-a98e-cd5f9478c562"
+            }
+          ]
+        }
+      }
+    ],
+    [
+      {
+        "type": "agent/inbox/spliced",
+        "seq": 0,
+        "time": 1796124723496,
+        "data": {
+          "target": "next-turn",
+          "start": 0,
+          "inserted": [
+            {
+              "source": {
+                "kind": "user"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "text": "fixture: complete the work"
+                }
+              ],
+              "role": "user",
+              "id": "fd1e60bb-ef35-474a-8769-759709936873"
+            }
+          ]
+        }
+      },
+      {
+        "type": "turn/start",
+        "seq": 1,
+        "time": 1796124723498,
+        "data": {
+          "turn": 1
+        }
+      },
+      {
+        "type": "agent/inbox/spliced",
+        "seq": 2,
+        "time": 1796124723499,
+        "data": {
+          "target": "next-turn",
+          "start": 0,
+          "removedCount": 1,
+          "inserted": []
+        }
+      },
+      {
+        "type": "step/start",
+        "seq": 3,
+        "time": 1796124723512,
+        "data": {
+          "turn": 1,
+          "step": 1
+        }
+      },
+      {
+        "type": "system/message",
+        "seq": 4,
+        "time": 1796124723514,
+        "data": {
+          "turn": 1,
+          "step": 1,
+          "message": {
+            "role": "system",
+            "content": [
+              {
+                "type": "text",
+                "text": "You are an AI agent powered by DeepSeek Harness."
+              }
+            ],
+            "source": {
+              "kind": "system-prompt",
+              "sections": [
+                {
+                  "name": "harness:identity",
+                  "order": -1000,
+                  "state": "active",
+                  "contentIndex": 0
+                }
+              ]
+            },
+            "id": "9177c623-a616-4bdb-ac8a-1817c9efe811"
+          }
+        },
+        "surfaceOp": "append"
+      },
+      {
+        "type": "user/message",
+        "seq": 5,
+        "time": 1796124723514,
+        "data": {
+          "source": {
+            "kind": "user"
+          },
+          "content": [
+            {
+              "type": "text",
+              "text": "fixture: complete the work"
+            }
+          ],
+          "role": "user",
+          "id": "fd1e60bb-ef35-474a-8769-759709936873"
+        },
+        "surfaceOp": "append"
+      },
+      {
+        "type": "request/header",
+        "seq": 6,
+        "time": 1796124723514,
+        "data": {
+          "header": {
+            "config": {
+              "provider": "fixture",
+              "model": "scripted"
+            },
+            "tools": [
+              {
+                "name": "change",
+                "description": "Experiment fixture change",
+                "parameters": {}
+              },
+              {
+                "name": "exclusive",
+                "description": "Experiment fixture exclusive",
+                "parameters": {}
+              },
+              {
+                "name": "fails",
+                "description": "Experiment fixture fails",
+                "parameters": {}
+              },
+              {
+                "name": "fast",
+                "description": "Experiment fixture fast",
+                "parameters": {}
+              },
+              {
+                "name": "read_probe",
+                "description": "Experiment fixture read_probe",
+                "parameters": {}
+              },
+              {
+                "name": "slow",
+                "description": "Experiment fixture slow",
+                "parameters": {}
+              }
+            ]
+          },
+          "reason": "initial"
+        }
+      },
+      {
+        "type": "request/context",
+        "seq": 7,
+        "time": 1796124723515,
+        "data": {
+          "provider": "fixture",
+          "model": "scripted"
+        }
+      },
+      {
+        "type": "assistant/message",
+        "seq": 8,
+        "time": 1796124723517,
+        "data": {
+          "turn": 1,
+          "step": 1,
+          "message": {
+            "role": "assistant",
+            "content": [
+              {
+                "type": "tool-call",
+                "id": "read_probe-id",
+                "name": "read_probe",
+                "arguments": "{}"
+              }
+            ],
+            "source": {
+              "kind": "model",
+              "provider": "fixture",
+              "model": "scripted"
+            },
+            "id": "b9c93fec-12a0-4dac-a7ca-9af84968859c"
+          },
+          "stream": [
+            {
+              "type": "chunk",
+              "time": 1796124723517,
+              "chunk": {
+                "type": "block-start",
+                "index": 0,
+                "blockType": "tool-call"
+              }
+            },
+            {
+              "type": "chunk",
+              "time": 1796124723517,
+              "chunk": {
+                "type": "block-end",
+                "index": 0,
+                "block": {
+                  "type": "tool-call",
+                  "id": "read_probe-id",
+                  "name": "read_probe",
+                  "arguments": "{}"
+                }
+              }
+            },
+            {
+              "type": "chunk",
+              "time": 1796124723517,
+              "chunk": {
+                "type": "finish",
+                "reason": {
+                  "kind": "tool-calls"
+                }
+              }
+            }
+          ]
+        },
+        "surfaceOp": "append"
+      },
+      {
+        "type": "tool/call",
+        "seq": 9,
+        "time": 1796124723518,
+        "data": {
+          "turn": 1,
+          "step": 1,
+          "callId": "read_probe-id",
+          "name": "read_probe",
+          "arguments": "{}"
+        }
+      },
+      {
+        "type": "tool/result",
+        "seq": 10,
+        "time": 1796124723521,
+        "data": {
+          "turn": 1,
+          "step": 1,
+          "message": {
+            "role": "tool",
+            "source": {
+              "kind": "tool",
+              "callId": "read_probe-id"
+            },
+            "toolCallId": "read_probe-id",
+            "content": [
+              {
+                "type": "text",
+                "text": "done"
+              }
+            ],
+            "isError": false,
+            "id": "1372b13b-d6f1-437b-8a04-54f5c97a6c54"
+          }
+        },
+        "sourceEventSeqs": [
+          9
+        ],
+        "surfaceOp": "append"
+      },
+      {
+        "type": "step/end",
+        "seq": 11,
+        "time": 1796124723522,
+        "data": {
+          "turn": 1,
+          "step": 1
+        }
+      },
+      {
+        "type": "step/start",
+        "seq": 12,
+        "time": 1796124723523,
+        "data": {
+          "turn": 1,
+          "step": 2
+        }
+      },
+      {
+        "type": "assistant/message",
+        "seq": 13,
+        "time": 1796124723525,
+        "data": {
+          "turn": 1,
+          "step": 2,
+          "message": {
+            "role": "assistant",
+            "content": [
+              {
+                "type": "tool-call",
+                "id": "change-id",
+                "name": "change",
+                "arguments": "{}"
+              }
+            ],
+            "source": {
+              "kind": "model",
+              "provider": "fixture",
+              "model": "scripted"
+            },
+            "id": "fefc1070-7696-4b15-9fbb-425e0bd4bec7"
+          },
+          "stream": [
+            {
+              "type": "chunk",
+              "time": 1796124723524,
+              "chunk": {
+                "type": "block-start",
+                "index": 0,
+                "blockType": "tool-call"
+              }
+            },
+            {
+              "type": "chunk",
+              "time": 1796124723524,
+              "chunk": {
+                "type": "block-end",
+                "index": 0,
+                "block": {
+                  "type": "tool-call",
+                  "id": "change-id",
+                  "name": "change",
+                  "arguments": "{}"
+                }
+              }
+            },
+            {
+              "type": "chunk",
+              "time": 1796124723524,
+              "chunk": {
+                "type": "finish",
+                "reason": {
+                  "kind": "tool-calls"
+                }
+              }
+            }
+          ]
+        },
+        "surfaceOp": "append"
+      },
+      {
+        "type": "tool/call",
+        "seq": 14,
+        "time": 1796124723525,
+        "data": {
+          "turn": 1,
+          "step": 2,
+          "callId": "change-id",
+          "name": "change",
+          "arguments": "{}"
+        }
+      },
+      {
+        "type": "tool/result",
+        "seq": 15,
+        "time": 1796124723525,
+        "data": {
+          "turn": 1,
+          "step": 2,
+          "message": {
+            "id": "interrupted-tool-result-change-id-15",
+            "role": "tool",
+            "toolCallId": "change-id",
+            "isError": true,
+            "source": {
+              "kind": "tool",
+              "callId": "change-id"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "The tool call was interrupted after it was recorded, but no result was durably recorded. Its outcome is unknown. Decide whether to retry from the tool semantics: retry only if the operation is read-only or idempotent; if it may have side effects, first verify external state or ask the user. Do not retry blindly."
+              }
+            ]
+          },
+          "error": {
+            "name": "ToolOutcomeUnknownError",
+            "code": "TOOL_OUTCOME_UNKNOWN"
+          }
+        },
+        "surfaceOp": "append",
+        "sourceEventSeqs": [
+          14
+        ]
+      },
+      {
+        "type": "step/end",
+        "seq": 16,
+        "time": 1796124723525,
+        "data": {
+          "turn": 1,
+          "step": 2
+        }
+      },
+      {
+        "type": "turn/end",
+        "seq": 17,
+        "time": 1796124723525,
+        "data": {
+          "turn": 1,
+          "reason": {
+            "kind": "interrupted"
+          }
+        }
+      },
+      {
+        "type": "session/end-seed",
+        "seq": 18,
+        "time": 1796124723757,
+        "data": {}
+      },
+      {
+        "type": "agent/inbox/spliced",
+        "seq": 19,
+        "time": 1796124723781,
+        "data": {
+          "target": "next-turn",
+          "start": 0,
+          "inserted": [
+            {
+              "source": {
+                "kind": "dsh-durable",
+                "interruptedTurn": 1,
+                "verified": [
+                  {
+                    "step": 2,
+                    "callId": "change-id",
+                    "outcome": "applied"
+                  }
+                ]
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Continue the interrupted task from the recorded history. Reply with text only.\nSummarize completed work and identify any remaining operations for the caller.\nRead-only verification of uncertain tool effects: [{\"step\":2,\"callId\":\"change-id\",\"outcome\":\"applied\"}]"
+                }
+              ],
+              "role": "user",
+              "id": "b261b7c6-2089-465e-b15a-9ece5458d30b"
+            }
+          ]
+        }
+      },
+      {
+        "type": "turn/start",
+        "seq": 20,
+        "time": 1796124723785,
+        "data": {
+          "turn": 2
+        }
+      },
+      {
+        "type": "agent/inbox/spliced",
+        "seq": 21,
+        "time": 1796124723785,
+        "data": {
+          "target": "next-turn",
+          "start": 0,
+          "removedCount": 1,
+          "inserted": []
+        }
+      },
+      {
+        "type": "agent/inbox/spliced",
+        "seq": 22,
+        "time": 1796124723788,
+        "data": {
+          "target": "next-turn",
+          "start": 0,
+          "inserted": [
+            {
+              "source": {
+                "kind": "user"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "text": "queued one"
+                }
+              ],
+              "role": "user",
+              "id": "1ea43614-4a8f-4d6e-92dd-9d7fb31862fc"
+            }
+          ]
+        }
+      },
+      {
+        "type": "agent/inbox/spliced",
+        "seq": 23,
+        "time": 1796124723788,
+        "data": {
+          "target": "next-turn",
+          "start": 1,
+          "inserted": [
+            {
+              "source": {
+                "kind": "user"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "text": "queued two"
+                }
+              ],
+              "role": "user",
+              "id": "8dfe43e1-19a1-4eb6-a98e-cd5f9478c562"
+            }
+          ]
+        }
+      },
+      {
+        "type": "turn/end",
+        "seq": 24,
+        "time": 1796124723788,
+        "data": {
+          "turn": 2,
+          "reason": {
+            "kind": "interrupted"
+          }
+        }
+      },
+      {
+        "type": "session/end-seed",
+        "seq": 25,
+        "time": 1796124724024,
+        "data": {}
+      },
+      {
+        "type": "agent/inbox/spliced",
+        "seq": 26,
+        "time": 1796124724027,
+        "data": {
+          "target": "next-turn",
+          "start": 0,
+          "inserted": [
+            {
+              "source": {
+                "kind": "dsh-durable",
+                "interruptedTurn": 1,
+                "verified": [
+                  {
+                    "step": 2,
+                    "callId": "change-id",
+                    "outcome": "applied"
+                  }
+                ]
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Continue the interrupted task from the recorded history. Reply with text only.\nSummarize completed work and identify any remaining operations for the caller.\nRead-only verification of uncertain tool effects: [{\"step\":2,\"callId\":\"change-id\",\"outcome\":\"applied\"}]"
+                }
+              ],
+              "role": "user",
+              "id": "b261b7c6-2089-465e-b15a-9ece5458d30b"
+            }
+          ]
+        }
+      },
+      {
+        "type": "agent/inbox/spliced",
+        "seq": 27,
+        "time": 1796124724031,
+        "data": {
+          "target": "next-turn",
+          "start": 3,
+          "inserted": [
+            {
+              "source": {
+                "kind": "dsh-durable-wake",
+                "continuationId": "b261b7c6-2089-465e-b15a-9ece5458d30b"
+              },
+              "content": [],
+              "role": "user",
+              "id": "132cfb14-342e-47f1-a99d-660091fbc28d"
+            }
+          ]
+        }
+      },
+      {
+        "type": "turn/start",
+        "seq": 28,
+        "time": 1796124724031,
+        "data": {
+          "turn": 3
+        }
+      },
+      {
+        "type": "agent/inbox/spliced",
+        "seq": 29,
+        "time": 1796124724032,
+        "data": {
+          "target": "next-turn",
+          "start": 0,
+          "removedCount": 1,
+          "inserted": []
+        }
+      }
+    ]
+  ],
+  "restored": [
+    "b261b7c6-2089-465e-b15a-9ece5458d30b",
+    "1ea43614-4a8f-4d6e-92dd-9d7fb31862fc",
+    "8dfe43e1-19a1-4eb6-a98e-cd5f9478c562"
+  ],
+  "beforeWake": [
+    {
+      "type": "agent/inbox/spliced",
+      "seq": 0,
+      "time": 1796124723496,
+      "data": {
+        "target": "next-turn",
+        "start": 0,
+        "inserted": [
+          {
+            "source": {
+              "kind": "user"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "fixture: complete the work"
+              }
+            ],
+            "role": "user",
+            "id": "fd1e60bb-ef35-474a-8769-759709936873"
+          }
+        ]
+      }
+    },
+    {
+      "type": "turn/start",
+      "seq": 1,
+      "time": 1796124723498,
+      "data": {
+        "turn": 1
+      }
+    },
+    {
+      "type": "agent/inbox/spliced",
+      "seq": 2,
+      "time": 1796124723499,
+      "data": {
+        "target": "next-turn",
+        "start": 0,
+        "removedCount": 1,
+        "inserted": []
+      }
+    },
+    {
+      "type": "step/start",
+      "seq": 3,
+      "time": 1796124723512,
+      "data": {
+        "turn": 1,
+        "step": 1
+      }
+    },
+    {
+      "type": "system/message",
+      "seq": 4,
+      "time": 1796124723514,
+      "data": {
+        "turn": 1,
+        "step": 1,
+        "message": {
+          "role": "system",
+          "content": [
+            {
+              "type": "text",
+              "text": "You are an AI agent powered by DeepSeek Harness."
+            }
+          ],
+          "source": {
+            "kind": "system-prompt",
+            "sections": [
+              {
+                "name": "harness:identity",
+                "order": -1000,
+                "state": "active",
+                "contentIndex": 0
+              }
+            ]
+          },
+          "id": "9177c623-a616-4bdb-ac8a-1817c9efe811"
+        }
+      },
+      "surfaceOp": "append"
+    },
+    {
+      "type": "user/message",
+      "seq": 5,
+      "time": 1796124723514,
+      "data": {
+        "source": {
+          "kind": "user"
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "fixture: complete the work"
+          }
+        ],
+        "role": "user",
+        "id": "fd1e60bb-ef35-474a-8769-759709936873"
+      },
+      "surfaceOp": "append"
+    },
+    {
+      "type": "request/header",
+      "seq": 6,
+      "time": 1796124723514,
+      "data": {
+        "header": {
+          "config": {
+            "provider": "fixture",
+            "model": "scripted"
+          },
+          "tools": [
+            {
+              "name": "change",
+              "description": "Experiment fixture change",
+              "parameters": {}
+            },
+            {
+              "name": "exclusive",
+              "description": "Experiment fixture exclusive",
+              "parameters": {}
+            },
+            {
+              "name": "fails",
+              "description": "Experiment fixture fails",
+              "parameters": {}
+            },
+            {
+              "name": "fast",
+              "description": "Experiment fixture fast",
+              "parameters": {}
+            },
+            {
+              "name": "read_probe",
+              "description": "Experiment fixture read_probe",
+              "parameters": {}
+            },
+            {
+              "name": "slow",
+              "description": "Experiment fixture slow",
+              "parameters": {}
+            }
+          ]
+        },
+        "reason": "initial"
+      }
+    },
+    {
+      "type": "request/context",
+      "seq": 7,
+      "time": 1796124723515,
+      "data": {
+        "provider": "fixture",
+        "model": "scripted"
+      }
+    },
+    {
+      "type": "assistant/message",
+      "seq": 8,
+      "time": 1796124723517,
+      "data": {
+        "turn": 1,
+        "step": 1,
+        "message": {
+          "role": "assistant",
+          "content": [
+            {
+              "type": "tool-call",
+              "id": "read_probe-id",
+              "name": "read_probe",
+              "arguments": "{}"
+            }
+          ],
+          "source": {
+            "kind": "model",
+            "provider": "fixture",
+            "model": "scripted"
+          },
+          "id": "b9c93fec-12a0-4dac-a7ca-9af84968859c"
+        },
+        "stream": [
+          {
+            "type": "chunk",
+            "time": 1796124723517,
+            "chunk": {
+              "type": "block-start",
+              "index": 0,
+              "blockType": "tool-call"
+            }
+          },
+          {
+            "type": "chunk",
+            "time": 1796124723517,
+            "chunk": {
+              "type": "block-end",
+              "index": 0,
+              "block": {
+                "type": "tool-call",
+                "id": "read_probe-id",
+                "name": "read_probe",
+                "arguments": "{}"
+              }
+            }
+          },
+          {
+            "type": "chunk",
+            "time": 1796124723517,
+            "chunk": {
+              "type": "finish",
+              "reason": {
+                "kind": "tool-calls"
+              }
+            }
+          }
+        ]
+      },
+      "surfaceOp": "append"
+    },
+    {
+      "type": "tool/call",
+      "seq": 9,
+      "time": 1796124723518,
+      "data": {
+        "turn": 1,
+        "step": 1,
+        "callId": "read_probe-id",
+        "name": "read_probe",
+        "arguments": "{}"
+      }
+    },
+    {
+      "type": "tool/result",
+      "seq": 10,
+      "time": 1796124723521,
+      "data": {
+        "turn": 1,
+        "step": 1,
+        "message": {
+          "role": "tool",
+          "source": {
+            "kind": "tool",
+            "callId": "read_probe-id"
+          },
+          "toolCallId": "read_probe-id",
+          "content": [
+            {
+              "type": "text",
+              "text": "done"
+            }
+          ],
+          "isError": false,
+          "id": "1372b13b-d6f1-437b-8a04-54f5c97a6c54"
+        }
+      },
+      "sourceEventSeqs": [
+        9
+      ],
+      "surfaceOp": "append"
+    },
+    {
+      "type": "step/end",
+      "seq": 11,
+      "time": 1796124723522,
+      "data": {
+        "turn": 1,
+        "step": 1
+      }
+    },
+    {
+      "type": "step/start",
+      "seq": 12,
+      "time": 1796124723523,
+      "data": {
+        "turn": 1,
+        "step": 2
+      }
+    },
+    {
+      "type": "assistant/message",
+      "seq": 13,
+      "time": 1796124723525,
+      "data": {
+        "turn": 1,
+        "step": 2,
+        "message": {
+          "role": "assistant",
+          "content": [
+            {
+              "type": "tool-call",
+              "id": "change-id",
+              "name": "change",
+              "arguments": "{}"
+            }
+          ],
+          "source": {
+            "kind": "model",
+            "provider": "fixture",
+            "model": "scripted"
+          },
+          "id": "fefc1070-7696-4b15-9fbb-425e0bd4bec7"
+        },
+        "stream": [
+          {
+            "type": "chunk",
+            "time": 1796124723524,
+            "chunk": {
+              "type": "block-start",
+              "index": 0,
+              "blockType": "tool-call"
+            }
+          },
+          {
+            "type": "chunk",
+            "time": 1796124723524,
+            "chunk": {
+              "type": "block-end",
+              "index": 0,
+              "block": {
+                "type": "tool-call",
+                "id": "change-id",
+                "name": "change",
+                "arguments": "{}"
+              }
+            }
+          },
+          {
+            "type": "chunk",
+            "time": 1796124723524,
+            "chunk": {
+              "type": "finish",
+              "reason": {
+                "kind": "tool-calls"
+              }
+            }
+          }
+        ]
+      },
+      "surfaceOp": "append"
+    },
+    {
+      "type": "tool/call",
+      "seq": 14,
+      "time": 1796124723525,
+      "data": {
+        "turn": 1,
+        "step": 2,
+        "callId": "change-id",
+        "name": "change",
+        "arguments": "{}"
+      }
+    },
+    {
+      "type": "tool/result",
+      "seq": 15,
+      "time": 1796124723525,
+      "data": {
+        "turn": 1,
+        "step": 2,
+        "message": {
+          "id": "interrupted-tool-result-change-id-15",
+          "role": "tool",
+          "toolCallId": "change-id",
+          "isError": true,
+          "source": {
+            "kind": "tool",
+            "callId": "change-id"
+          },
+          "content": [
+            {
+              "type": "text",
+              "text": "The tool call was interrupted after it was recorded, but no result was durably recorded. Its outcome is unknown. Decide whether to retry from the tool semantics: retry only if the operation is read-only or idempotent; if it may have side effects, first verify external state or ask the user. Do not retry blindly."
+            }
+          ]
+        },
+        "error": {
+          "name": "ToolOutcomeUnknownError",
+          "code": "TOOL_OUTCOME_UNKNOWN"
+        }
+      },
+      "surfaceOp": "append",
+      "sourceEventSeqs": [
+        14
+      ]
+    },
+    {
+      "type": "step/end",
+      "seq": 16,
+      "time": 1796124723525,
+      "data": {
+        "turn": 1,
+        "step": 2
+      }
+    },
+    {
+      "type": "turn/end",
+      "seq": 17,
+      "time": 1796124723525,
+      "data": {
+        "turn": 1,
+        "reason": {
+          "kind": "interrupted"
+        }
+      }
+    },
+    {
+      "type": "session/end-seed",
+      "seq": 18,
+      "time": 1796124723757,
+      "data": {}
+    },
+    {
+      "type": "agent/inbox/spliced",
+      "seq": 19,
+      "time": 1796124723781,
+      "data": {
+        "target": "next-turn",
+        "start": 0,
+        "inserted": [
+          {
+            "source": {
+              "kind": "dsh-durable",
+              "interruptedTurn": 1,
+              "verified": [
+                {
+                  "step": 2,
+                  "callId": "change-id",
+                  "outcome": "applied"
+                }
+              ]
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Continue the interrupted task from the recorded history. Reply with text only.\nSummarize completed work and identify any remaining operations for the caller.\nRead-only verification of uncertain tool effects: [{\"step\":2,\"callId\":\"change-id\",\"outcome\":\"applied\"}]"
+              }
+            ],
+            "role": "user",
+            "id": "b261b7c6-2089-465e-b15a-9ece5458d30b"
+          }
+        ]
+      }
+    },
+    {
+      "type": "turn/start",
+      "seq": 20,
+      "time": 1796124723785,
+      "data": {
+        "turn": 2
+      }
+    },
+    {
+      "type": "agent/inbox/spliced",
+      "seq": 21,
+      "time": 1796124723785,
+      "data": {
+        "target": "next-turn",
+        "start": 0,
+        "removedCount": 1,
+        "inserted": []
+      }
+    },
+    {
+      "type": "agent/inbox/spliced",
+      "seq": 22,
+      "time": 1796124723788,
+      "data": {
+        "target": "next-turn",
+        "start": 0,
+        "inserted": [
+          {
+            "source": {
+              "kind": "user"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "queued one"
+              }
+            ],
+            "role": "user",
+            "id": "1ea43614-4a8f-4d6e-92dd-9d7fb31862fc"
+          }
+        ]
+      }
+    },
+    {
+      "type": "agent/inbox/spliced",
+      "seq": 23,
+      "time": 1796124723788,
+      "data": {
+        "target": "next-turn",
+        "start": 1,
+        "inserted": [
+          {
+            "source": {
+              "kind": "user"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "queued two"
+              }
+            ],
+            "role": "user",
+            "id": "8dfe43e1-19a1-4eb6-a98e-cd5f9478c562"
+          }
+        ]
+      }
+    },
+    {
+      "type": "turn/end",
+      "seq": 24,
+      "time": 1796124723788,
+      "data": {
+        "turn": 2,
+        "reason": {
+          "kind": "interrupted"
+        }
+      }
+    },
+    {
+      "type": "session/end-seed",
+      "seq": 25,
+      "time": 1796124724024,
+      "data": {}
+    },
+    {
+      "type": "agent/inbox/spliced",
+      "seq": 26,
+      "time": 1796124724027,
+      "data": {
+        "target": "next-turn",
+        "start": 0,
+        "inserted": [
+          {
+            "source": {
+              "kind": "dsh-durable",
+              "interruptedTurn": 1,
+              "verified": [
+                {
+                  "step": 2,
+                  "callId": "change-id",
+                  "outcome": "applied"
+                }
+              ]
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Continue the interrupted task from the recorded history. Reply with text only.\nSummarize completed work and identify any remaining operations for the caller.\nRead-only verification of uncertain tool effects: [{\"step\":2,\"callId\":\"change-id\",\"outcome\":\"applied\"}]"
+              }
+            ],
+            "role": "user",
+            "id": "b261b7c6-2089-465e-b15a-9ece5458d30b"
+          }
+        ]
+      }
+    },
+    {
+      "type": "agent/inbox/spliced",
+      "seq": 27,
+      "time": 1796124724031,
+      "data": {
+        "target": "next-turn",
+        "start": 3,
+        "inserted": [
+          {
+            "source": {
+              "kind": "dsh-durable-wake",
+              "continuationId": "b261b7c6-2089-465e-b15a-9ece5458d30b"
+            },
+            "content": [],
+            "role": "user",
+            "id": "132cfb14-342e-47f1-a99d-660091fbc28d"
+          }
+        ]
+      }
+    },
+    {
+      "type": "turn/start",
+      "seq": 28,
+      "time": 1796124724031,
+      "data": {
+        "turn": 3
+      }
+    },
+    {
+      "type": "agent/inbox/spliced",
+      "seq": 29,
+      "time": 1796124724032,
+      "data": {
+        "target": "next-turn",
+        "start": 0,
+        "removedCount": 1,
+        "inserted": []
+      }
+    },
+    {
+      "type": "turn/end",
+      "seq": 30,
+      "time": 1796124724032,
+      "data": {
+        "turn": 3,
+        "reason": {
+          "kind": "interrupted"
+        }
+      }
+    },
+    {
+      "type": "session/end-seed",
+      "seq": 31,
+      "time": 1796124724044,
+      "data": {}
+    },
+    {
+      "type": "agent/inbox/spliced",
+      "seq": 32,
+      "time": 1796124724045,
+      "data": {
+        "target": "next-turn",
+        "start": 0,
+        "inserted": [
+          {
+            "source": {
+              "kind": "dsh-durable",
+              "interruptedTurn": 1,
+              "verified": [
+                {
+                  "step": 2,
+                  "callId": "change-id",
+                  "outcome": "applied"
+                }
+              ]
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Continue the interrupted task from the recorded history. Reply with text only.\nSummarize completed work and identify any remaining operations for the caller.\nRead-only verification of uncertain tool effects: [{\"step\":2,\"callId\":\"change-id\",\"outcome\":\"applied\"}]"
+              }
+            ],
+            "role": "user",
+            "id": "b261b7c6-2089-465e-b15a-9ece5458d30b"
+          }
+        ]
+      }
+    },
+    {
+      "type": "agent/inbox/spliced",
+      "seq": 33,
+      "time": 1796124724045,
+      "data": {
+        "target": "next-turn",
+        "start": 3,
+        "removedCount": 1,
+        "inserted": [],
+        "outcome": "canceled"
+      }
+    }
+  ],
+  "final": [
+    {
+      "type": "agent/inbox/spliced",
+      "seq": 0,
+      "time": 1796124723496,
+      "data": {
+        "target": "next-turn",
+        "start": 0,
+        "inserted": [
+          {
+            "source": {
+              "kind": "user"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "fixture: complete the work"
+              }
+            ],
+            "role": "user",
+            "id": "fd1e60bb-ef35-474a-8769-759709936873"
+          }
+        ]
+      }
+    },
+    {
+      "type": "turn/start",
+      "seq": 1,
+      "time": 1796124723498,
+      "data": {
+        "turn": 1
+      }
+    },
+    {
+      "type": "agent/inbox/spliced",
+      "seq": 2,
+      "time": 1796124723499,
+      "data": {
+        "target": "next-turn",
+        "start": 0,
+        "removedCount": 1,
+        "inserted": []
+      }
+    },
+    {
+      "type": "step/start",
+      "seq": 3,
+      "time": 1796124723512,
+      "data": {
+        "turn": 1,
+        "step": 1
+      }
+    },
+    {
+      "type": "system/message",
+      "seq": 4,
+      "time": 1796124723514,
+      "data": {
+        "turn": 1,
+        "step": 1,
+        "message": {
+          "role": "system",
+          "content": [
+            {
+              "type": "text",
+              "text": "You are an AI agent powered by DeepSeek Harness."
+            }
+          ],
+          "source": {
+            "kind": "system-prompt",
+            "sections": [
+              {
+                "name": "harness:identity",
+                "order": -1000,
+                "state": "active",
+                "contentIndex": 0
+              }
+            ]
+          },
+          "id": "9177c623-a616-4bdb-ac8a-1817c9efe811"
+        }
+      },
+      "surfaceOp": "append"
+    },
+    {
+      "type": "user/message",
+      "seq": 5,
+      "time": 1796124723514,
+      "data": {
+        "source": {
+          "kind": "user"
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "fixture: complete the work"
+          }
+        ],
+        "role": "user",
+        "id": "fd1e60bb-ef35-474a-8769-759709936873"
+      },
+      "surfaceOp": "append"
+    },
+    {
+      "type": "request/header",
+      "seq": 6,
+      "time": 1796124723514,
+      "data": {
+        "header": {
+          "config": {
+            "provider": "fixture",
+            "model": "scripted"
+          },
+          "tools": [
+            {
+              "name": "change",
+              "description": "Experiment fixture change",
+              "parameters": {}
+            },
+            {
+              "name": "exclusive",
+              "description": "Experiment fixture exclusive",
+              "parameters": {}
+            },
+            {
+              "name": "fails",
+              "description": "Experiment fixture fails",
+              "parameters": {}
+            },
+            {
+              "name": "fast",
+              "description": "Experiment fixture fast",
+              "parameters": {}
+            },
+            {
+              "name": "read_probe",
+              "description": "Experiment fixture read_probe",
+              "parameters": {}
+            },
+            {
+              "name": "slow",
+              "description": "Experiment fixture slow",
+              "parameters": {}
+            }
+          ]
+        },
+        "reason": "initial"
+      }
+    },
+    {
+      "type": "request/context",
+      "seq": 7,
+      "time": 1796124723515,
+      "data": {
+        "provider": "fixture",
+        "model": "scripted"
+      }
+    },
+    {
+      "type": "assistant/message",
+      "seq": 8,
+      "time": 1796124723517,
+      "data": {
+        "turn": 1,
+        "step": 1,
+        "message": {
+          "role": "assistant",
+          "content": [
+            {
+              "type": "tool-call",
+              "id": "read_probe-id",
+              "name": "read_probe",
+              "arguments": "{}"
+            }
+          ],
+          "source": {
+            "kind": "model",
+            "provider": "fixture",
+            "model": "scripted"
+          },
+          "id": "b9c93fec-12a0-4dac-a7ca-9af84968859c"
+        },
+        "stream": [
+          {
+            "type": "chunk",
+            "time": 1796124723517,
+            "chunk": {
+              "type": "block-start",
+              "index": 0,
+              "blockType": "tool-call"
+            }
+          },
+          {
+            "type": "chunk",
+            "time": 1796124723517,
+            "chunk": {
+              "type": "block-end",
+              "index": 0,
+              "block": {
+                "type": "tool-call",
+                "id": "read_probe-id",
+                "name": "read_probe",
+                "arguments": "{}"
+              }
+            }
+          },
+          {
+            "type": "chunk",
+            "time": 1796124723517,
+            "chunk": {
+              "type": "finish",
+              "reason": {
+                "kind": "tool-calls"
+              }
+            }
+          }
+        ]
+      },
+      "surfaceOp": "append"
+    },
+    {
+      "type": "tool/call",
+      "seq": 9,
+      "time": 1796124723518,
+      "data": {
+        "turn": 1,
+        "step": 1,
+        "callId": "read_probe-id",
+        "name": "read_probe",
+        "arguments": "{}"
+      }
+    },
+    {
+      "type": "tool/result",
+      "seq": 10,
+      "time": 1796124723521,
+      "data": {
+        "turn": 1,
+        "step": 1,
+        "message": {
+          "role": "tool",
+          "source": {
+            "kind": "tool",
+            "callId": "read_probe-id"
+          },
+          "toolCallId": "read_probe-id",
+          "content": [
+            {
+              "type": "text",
+              "text": "done"
+            }
+          ],
+          "isError": false,
+          "id": "1372b13b-d6f1-437b-8a04-54f5c97a6c54"
+        }
+      },
+      "sourceEventSeqs": [
+        9
+      ],
+      "surfaceOp": "append"
+    },
+    {
+      "type": "step/end",
+      "seq": 11,
+      "time": 1796124723522,
+      "data": {
+        "turn": 1,
+        "step": 1
+      }
+    },
+    {
+      "type": "step/start",
+      "seq": 12,
+      "time": 1796124723523,
+      "data": {
+        "turn": 1,
+        "step": 2
+      }
+    },
+    {
+      "type": "assistant/message",
+      "seq": 13,
+      "time": 1796124723525,
+      "data": {
+        "turn": 1,
+        "step": 2,
+        "message": {
+          "role": "assistant",
+          "content": [
+            {
+              "type": "tool-call",
+              "id": "change-id",
+              "name": "change",
+              "arguments": "{}"
+            }
+          ],
+          "source": {
+            "kind": "model",
+            "provider": "fixture",
+            "model": "scripted"
+          },
+          "id": "fefc1070-7696-4b15-9fbb-425e0bd4bec7"
+        },
+        "stream": [
+          {
+            "type": "chunk",
+            "time": 1796124723524,
+            "chunk": {
+              "type": "block-start",
+              "index": 0,
+              "blockType": "tool-call"
+            }
+          },
+          {
+            "type": "chunk",
+            "time": 1796124723524,
+            "chunk": {
+              "type": "block-end",
+              "index": 0,
+              "block": {
+                "type": "tool-call",
+                "id": "change-id",
+                "name": "change",
+                "arguments": "{}"
+              }
+            }
+          },
+          {
+            "type": "chunk",
+            "time": 1796124723524,
+            "chunk": {
+              "type": "finish",
+              "reason": {
+                "kind": "tool-calls"
+              }
+            }
+          }
+        ]
+      },
+      "surfaceOp": "append"
+    },
+    {
+      "type": "tool/call",
+      "seq": 14,
+      "time": 1796124723525,
+      "data": {
+        "turn": 1,
+        "step": 2,
+        "callId": "change-id",
+        "name": "change",
+        "arguments": "{}"
+      }
+    },
+    {
+      "type": "tool/result",
+      "seq": 15,
+      "time": 1796124723525,
+      "data": {
+        "turn": 1,
+        "step": 2,
+        "message": {
+          "id": "interrupted-tool-result-change-id-15",
+          "role": "tool",
+          "toolCallId": "change-id",
+          "isError": true,
+          "source": {
+            "kind": "tool",
+            "callId": "change-id"
+          },
+          "content": [
+            {
+              "type": "text",
+              "text": "The tool call was interrupted after it was recorded, but no result was durably recorded. Its outcome is unknown. Decide whether to retry from the tool semantics: retry only if the operation is read-only or idempotent; if it may have side effects, first verify external state or ask the user. Do not retry blindly."
+            }
+          ]
+        },
+        "error": {
+          "name": "ToolOutcomeUnknownError",
+          "code": "TOOL_OUTCOME_UNKNOWN"
+        }
+      },
+      "surfaceOp": "append",
+      "sourceEventSeqs": [
+        14
+      ]
+    },
+    {
+      "type": "step/end",
+      "seq": 16,
+      "time": 1796124723525,
+      "data": {
+        "turn": 1,
+        "step": 2
+      }
+    },
+    {
+      "type": "turn/end",
+      "seq": 17,
+      "time": 1796124723525,
+      "data": {
+        "turn": 1,
+        "reason": {
+          "kind": "interrupted"
+        }
+      }
+    },
+    {
+      "type": "session/end-seed",
+      "seq": 18,
+      "time": 1796124723757,
+      "data": {}
+    },
+    {
+      "type": "agent/inbox/spliced",
+      "seq": 19,
+      "time": 1796124723781,
+      "data": {
+        "target": "next-turn",
+        "start": 0,
+        "inserted": [
+          {
+            "source": {
+              "kind": "dsh-durable",
+              "interruptedTurn": 1,
+              "verified": [
+                {
+                  "step": 2,
+                  "callId": "change-id",
+                  "outcome": "applied"
+                }
+              ]
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Continue the interrupted task from the recorded history. Reply with text only.\nSummarize completed work and identify any remaining operations for the caller.\nRead-only verification of uncertain tool effects: [{\"step\":2,\"callId\":\"change-id\",\"outcome\":\"applied\"}]"
+              }
+            ],
+            "role": "user",
+            "id": "b261b7c6-2089-465e-b15a-9ece5458d30b"
+          }
+        ]
+      }
+    },
+    {
+      "type": "turn/start",
+      "seq": 20,
+      "time": 1796124723785,
+      "data": {
+        "turn": 2
+      }
+    },
+    {
+      "type": "agent/inbox/spliced",
+      "seq": 21,
+      "time": 1796124723785,
+      "data": {
+        "target": "next-turn",
+        "start": 0,
+        "removedCount": 1,
+        "inserted": []
+      }
+    },
+    {
+      "type": "agent/inbox/spliced",
+      "seq": 22,
+      "time": 1796124723788,
+      "data": {
+        "target": "next-turn",
+        "start": 0,
+        "inserted": [
+          {
+            "source": {
+              "kind": "user"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "queued one"
+              }
+            ],
+            "role": "user",
+            "id": "1ea43614-4a8f-4d6e-92dd-9d7fb31862fc"
+          }
+        ]
+      }
+    },
+    {
+      "type": "agent/inbox/spliced",
+      "seq": 23,
+      "time": 1796124723788,
+      "data": {
+        "target": "next-turn",
+        "start": 1,
+        "inserted": [
+          {
+            "source": {
+              "kind": "user"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "queued two"
+              }
+            ],
+            "role": "user",
+            "id": "8dfe43e1-19a1-4eb6-a98e-cd5f9478c562"
+          }
+        ]
+      }
+    },
+    {
+      "type": "turn/end",
+      "seq": 24,
+      "time": 1796124723788,
+      "data": {
+        "turn": 2,
+        "reason": {
+          "kind": "interrupted"
+        }
+      }
+    },
+    {
+      "type": "session/end-seed",
+      "seq": 25,
+      "time": 1796124724024,
+      "data": {}
+    },
+    {
+      "type": "agent/inbox/spliced",
+      "seq": 26,
+      "time": 1796124724027,
+      "data": {
+        "target": "next-turn",
+        "start": 0,
+        "inserted": [
+          {
+            "source": {
+              "kind": "dsh-durable",
+              "interruptedTurn": 1,
+              "verified": [
+                {
+                  "step": 2,
+                  "callId": "change-id",
+                  "outcome": "applied"
+                }
+              ]
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Continue the interrupted task from the recorded history. Reply with text only.\nSummarize completed work and identify any remaining operations for the caller.\nRead-only verification of uncertain tool effects: [{\"step\":2,\"callId\":\"change-id\",\"outcome\":\"applied\"}]"
+              }
+            ],
+            "role": "user",
+            "id": "b261b7c6-2089-465e-b15a-9ece5458d30b"
+          }
+        ]
+      }
+    },
+    {
+      "type": "agent/inbox/spliced",
+      "seq": 27,
+      "time": 1796124724031,
+      "data": {
+        "target": "next-turn",
+        "start": 3,
+        "inserted": [
+          {
+            "source": {
+              "kind": "dsh-durable-wake",
+              "continuationId": "b261b7c6-2089-465e-b15a-9ece5458d30b"
+            },
+            "content": [],
+            "role": "user",
+            "id": "132cfb14-342e-47f1-a99d-660091fbc28d"
+          }
+        ]
+      }
+    },
+    {
+      "type": "turn/start",
+      "seq": 28,
+      "time": 1796124724031,
+      "data": {
+        "turn": 3
+      }
+    },
+    {
+      "type": "agent/inbox/spliced",
+      "seq": 29,
+      "time": 1796124724032,
+      "data": {
+        "target": "next-turn",
+        "start": 0,
+        "removedCount": 1,
+        "inserted": []
+      }
+    },
+    {
+      "type": "turn/end",
+      "seq": 30,
+      "time": 1796124724032,
+      "data": {
+        "turn": 3,
+        "reason": {
+          "kind": "interrupted"
+        }
+      }
+    },
+    {
+      "type": "session/end-seed",
+      "seq": 31,
+      "time": 1796124724044,
+      "data": {}
+    },
+    {
+      "type": "agent/inbox/spliced",
+      "seq": 32,
+      "time": 1796124724045,
+      "data": {
+        "target": "next-turn",
+        "start": 0,
+        "inserted": [
+          {
+            "source": {
+              "kind": "dsh-durable",
+              "interruptedTurn": 1,
+              "verified": [
+                {
+                  "step": 2,
+                  "callId": "change-id",
+                  "outcome": "applied"
+                }
+              ]
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Continue the interrupted task from the recorded history. Reply with text only.\nSummarize completed work and identify any remaining operations for the caller.\nRead-only verification of uncertain tool effects: [{\"step\":2,\"callId\":\"change-id\",\"outcome\":\"applied\"}]"
+              }
+            ],
+            "role": "user",
+            "id": "b261b7c6-2089-465e-b15a-9ece5458d30b"
+          }
+        ]
+      }
+    },
+    {
+      "type": "agent/inbox/spliced",
+      "seq": 33,
+      "time": 1796124724045,
+      "data": {
+        "target": "next-turn",
+        "start": 3,
+        "removedCount": 1,
+        "inserted": [],
+        "outcome": "canceled"
+      }
+    },
+    {
+      "type": "agent/inbox/spliced",
+      "seq": 34,
+      "time": 1796124724050,
+      "data": {
+        "target": "next-turn",
+        "start": 3,
+        "inserted": [
+          {
+            "source": {
+              "kind": "dsh-durable-wake",
+              "continuationId": "b261b7c6-2089-465e-b15a-9ece5458d30b"
+            },
+            "content": [],
+            "role": "user",
+            "id": "b0297658-81e7-4acf-8bf3-589a7b0270d6"
+          }
+        ]
+      }
+    },
+    {
+      "type": "turn/start",
+      "seq": 35,
+      "time": 1796124724050,
+      "data": {
+        "turn": 4
+      }
+    },
+    {
+      "type": "agent/inbox/spliced",
+      "seq": 36,
+      "time": 1796124724050,
+      "data": {
+        "target": "next-turn",
+        "start": 0,
+        "removedCount": 1,
+        "inserted": []
+      }
+    },
+    {
+      "type": "agent/inbox/spliced",
+      "seq": 37,
+      "time": 1796124724051,
+      "data": {
+        "target": "next-turn",
+        "start": 2,
+        "removedCount": 1,
+        "inserted": [],
+        "outcome": "canceled"
+      }
+    },
+    {
+      "type": "step/start",
+      "seq": 38,
+      "time": 1796124724051,
+      "data": {
+        "turn": 4,
+        "step": 1
+      }
+    },
+    {
+      "type": "user/message",
+      "seq": 39,
+      "time": 1796124724052,
+      "data": {
+        "source": {
+          "kind": "dsh-durable",
+          "interruptedTurn": 1,
+          "verified": [
+            {
+              "step": 2,
+              "callId": "change-id",
+              "outcome": "applied"
+            }
+          ]
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "Continue the interrupted task from the recorded history. Reply with text only.\nSummarize completed work and identify any remaining operations for the caller.\nRead-only verification of uncertain tool effects: [{\"step\":2,\"callId\":\"change-id\",\"outcome\":\"applied\"}]"
+          }
+        ],
+        "role": "user",
+        "id": "b261b7c6-2089-465e-b15a-9ece5458d30b"
+      },
+      "surfaceOp": "append"
+    },
+    {
+      "type": "request/header",
+      "seq": 40,
+      "time": 1796124724052,
+      "data": {
+        "header": {
+          "config": {
+            "provider": "fixture",
+            "model": "scripted"
+          },
+          "tools": [
+            {
+              "name": "change",
+              "description": "Experiment fixture change",
+              "parameters": {}
+            }
+          ]
+        },
+        "reason": "resume"
+      }
+    },
+    {
+      "type": "developer/message",
+      "seq": 41,
+      "time": 1796124724052,
+      "data": {
+        "turn": 4,
+        "step": 1,
+        "message": {
+          "source": {
+            "kind": "tool-registry"
+          },
+          "content": [
+            {
+              "type": "tool-removal",
+              "toolName": "exclusive"
+            },
+            {
+              "type": "tool-removal",
+              "toolName": "fails"
+            },
+            {
+              "type": "tool-removal",
+              "toolName": "fast"
+            },
+            {
+              "type": "tool-removal",
+              "toolName": "read_probe"
+            },
+            {
+              "type": "tool-removal",
+              "toolName": "slow"
+            }
+          ],
+          "role": "developer",
+          "id": "6d97f8e8-53ad-4878-8a0f-eaa7bfb1def2"
+        }
+      },
+      "surfaceOp": "append"
+    },
+    {
+      "type": "assistant/message",
+      "seq": 42,
+      "time": 1796124724053,
+      "data": {
+        "turn": 4,
+        "step": 1,
+        "message": {
+          "role": "assistant",
+          "content": [
+            {
+              "type": "tool-call",
+              "id": "change-id",
+              "name": "change",
+              "arguments": "{}"
+            }
+          ],
+          "source": {
+            "kind": "model",
+            "provider": "fixture",
+            "model": "scripted"
+          },
+          "id": "50c2f00f-0f9d-48de-bb9c-7e3ed9614e38"
+        },
+        "stream": [
+          {
+            "type": "chunk",
+            "time": 1796124724053,
+            "chunk": {
+              "type": "block-start",
+              "index": 0,
+              "blockType": "tool-call"
+            }
+          },
+          {
+            "type": "chunk",
+            "time": 1796124724053,
+            "chunk": {
+              "type": "block-end",
+              "index": 0,
+              "block": {
+                "type": "tool-call",
+                "id": "change-id",
+                "name": "change",
+                "arguments": "{}"
+              }
+            }
+          },
+          {
+            "type": "chunk",
+            "time": 1796124724053,
+            "chunk": {
+              "type": "finish",
+              "reason": {
+                "kind": "tool-calls"
+              }
+            }
+          }
+        ]
+      },
+      "surfaceOp": "append"
+    },
+    {
+      "type": "tool/call",
+      "seq": 43,
+      "time": 1796124724053,
+      "data": {
+        "turn": 4,
+        "step": 1,
+        "callId": "change-id",
+        "name": "change",
+        "arguments": "{}"
+      }
+    },
+    {
+      "type": "tool/result",
+      "seq": 44,
+      "time": 1796124724054,
+      "data": {
+        "turn": 4,
+        "step": 1,
+        "message": {
+          "role": "tool",
+          "source": {
+            "kind": "tool",
+            "callId": "change-id"
+          },
+          "toolCallId": "change-id",
+          "content": [
+            {
+              "type": "text",
+              "text": "Error: Recovery review is text-only. Use the recorded outcomes."
+            }
+          ],
+          "isError": true,
+          "id": "38c19062-d164-4418-86db-2cb57e544672"
+        },
+        "error": {
+          "name": "DurableReviewGuard",
+          "code": "DURABLE_REVIEW_ONLY"
+        }
+      },
+      "sourceEventSeqs": [
+        43
+      ],
+      "surfaceOp": "append"
+    },
+    {
+      "type": "step/end",
+      "seq": 45,
+      "time": 1796124724054,
+      "data": {
+        "turn": 4,
+        "step": 1
+      }
+    },
+    {
+      "type": "step/start",
+      "seq": 46,
+      "time": 1796124724055,
+      "data": {
+        "turn": 4,
+        "step": 2
+      }
+    },
+    {
+      "type": "assistant/message",
+      "seq": 47,
+      "time": 1796124724056,
+      "data": {
+        "turn": 4,
+        "step": 2,
+        "message": {
+          "role": "assistant",
+          "content": [
+            {
+              "type": "text",
+              "text": "finished"
+            }
+          ],
+          "source": {
+            "kind": "model",
+            "provider": "fixture",
+            "model": "scripted"
+          },
+          "id": "cc38c4bd-3854-4310-b9a6-5bf1e1d8617f"
+        },
+        "stream": [
+          {
+            "type": "chunk",
+            "time": 1796124724056,
+            "chunk": {
+              "type": "block-start",
+              "index": 0,
+              "blockType": "text"
+            }
+          },
+          {
+            "type": "text-chunks",
+            "time0": 1796124724056,
+            "index": 0,
+            "dt": [],
+            "texts": [
+              "finished"
+            ]
+          },
+          {
+            "type": "chunk",
+            "time": 1796124724056,
+            "chunk": {
+              "type": "block-end",
+              "index": 0,
+              "block": {
+                "type": "text",
+                "text": "finished"
+              }
+            }
+          },
+          {
+            "type": "chunk",
+            "time": 1796124724056,
+            "chunk": {
+              "type": "finish",
+              "reason": {
+                "kind": "stop"
+              }
+            }
+          }
+        ]
+      },
+      "surfaceOp": "append"
+    },
+    {
+      "type": "step/end",
+      "seq": 48,
+      "time": 1796124724056,
+      "data": {
+        "turn": 4,
+        "step": 2
+      }
+    },
+    {
+      "type": "turn/end",
+      "seq": 49,
+      "time": 1796124724056,
+      "data": {
+        "turn": 4,
+        "reason": {
+          "kind": "completed"
+        }
+      }
+    },
+    {
+      "type": "turn/start",
+      "seq": 50,
+      "time": 1796124724056,
+      "data": {
+        "turn": 5
+      }
+    },
+    {
+      "type": "agent/inbox/spliced",
+      "seq": 51,
+      "time": 1796124724056,
+      "data": {
+        "target": "next-turn",
+        "start": 0,
+        "removedCount": 1,
+        "inserted": []
+      }
+    },
+    {
+      "type": "step/start",
+      "seq": 52,
+      "time": 1796124724057,
+      "data": {
+        "turn": 5,
+        "step": 1
+      }
+    },
+    {
+      "type": "user/message",
+      "seq": 53,
+      "time": 1796124724057,
+      "data": {
+        "source": {
+          "kind": "user"
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "queued one"
+          }
+        ],
+        "role": "user",
+        "id": "1ea43614-4a8f-4d6e-92dd-9d7fb31862fc"
+      },
+      "surfaceOp": "append"
+    },
+    {
+      "type": "assistant/message",
+      "seq": 54,
+      "time": 1796124724058,
+      "data": {
+        "turn": 5,
+        "step": 1,
+        "message": {
+          "role": "assistant",
+          "content": [
+            {
+              "type": "text",
+              "text": "finished"
+            }
+          ],
+          "source": {
+            "kind": "model",
+            "provider": "fixture",
+            "model": "scripted"
+          },
+          "id": "f1d5af23-faf0-4c93-b992-5c50b18c43c7"
+        },
+        "stream": [
+          {
+            "type": "chunk",
+            "time": 1796124724058,
+            "chunk": {
+              "type": "block-start",
+              "index": 0,
+              "blockType": "text"
+            }
+          },
+          {
+            "type": "text-chunks",
+            "time0": 1796124724058,
+            "index": 0,
+            "dt": [],
+            "texts": [
+              "finished"
+            ]
+          },
+          {
+            "type": "chunk",
+            "time": 1796124724058,
+            "chunk": {
+              "type": "block-end",
+              "index": 0,
+              "block": {
+                "type": "text",
+                "text": "finished"
+              }
+            }
+          },
+          {
+            "type": "chunk",
+            "time": 1796124724058,
+            "chunk": {
+              "type": "finish",
+              "reason": {
+                "kind": "stop"
+              }
+            }
+          }
+        ]
+      },
+      "surfaceOp": "append"
+    },
+    {
+      "type": "step/end",
+      "seq": 55,
+      "time": 1796124724058,
+      "data": {
+        "turn": 5,
+        "step": 1
+      }
+    },
+    {
+      "type": "turn/end",
+      "seq": 56,
+      "time": 1796124724058,
+      "data": {
+        "turn": 5,
+        "reason": {
+          "kind": "completed"
+        }
+      }
+    },
+    {
+      "type": "turn/start",
+      "seq": 57,
+      "time": 1796124724058,
+      "data": {
+        "turn": 6
+      }
+    },
+    {
+      "type": "agent/inbox/spliced",
+      "seq": 58,
+      "time": 1796124724059,
+      "data": {
+        "target": "next-turn",
+        "start": 0,
+        "removedCount": 1,
+        "inserted": []
+      }
+    },
+    {
+      "type": "step/start",
+      "seq": 59,
+      "time": 1796124724059,
+      "data": {
+        "turn": 6,
+        "step": 1
+      }
+    },
+    {
+      "type": "user/message",
+      "seq": 60,
+      "time": 1796124724060,
+      "data": {
+        "source": {
+          "kind": "user"
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "queued two"
+          }
+        ],
+        "role": "user",
+        "id": "8dfe43e1-19a1-4eb6-a98e-cd5f9478c562"
+      },
+      "surfaceOp": "append"
+    },
+    {
+      "type": "assistant/message",
+      "seq": 61,
+      "time": 1796124724061,
+      "data": {
+        "turn": 6,
+        "step": 1,
+        "message": {
+          "role": "assistant",
+          "content": [
+            {
+              "type": "text",
+              "text": "finished"
+            }
+          ],
+          "source": {
+            "kind": "model",
+            "provider": "fixture",
+            "model": "scripted"
+          },
+          "id": "2eb25dae-f179-4f08-8b73-1b92e82cbe3d"
+        },
+        "stream": [
+          {
+            "type": "chunk",
+            "time": 1796124724061,
+            "chunk": {
+              "type": "block-start",
+              "index": 0,
+              "blockType": "text"
+            }
+          },
+          {
+            "type": "text-chunks",
+            "time0": 1796124724061,
+            "index": 0,
+            "dt": [],
+            "texts": [
+              "finished"
+            ]
+          },
+          {
+            "type": "chunk",
+            "time": 1796124724061,
+            "chunk": {
+              "type": "block-end",
+              "index": 0,
+              "block": {
+                "type": "text",
+                "text": "finished"
+              }
+            }
+          },
+          {
+            "type": "chunk",
+            "time": 1796124724061,
+            "chunk": {
+              "type": "finish",
+              "reason": {
+                "kind": "stop"
+              }
+            }
+          }
+        ]
+      },
+      "surfaceOp": "append"
+    },
+    {
+      "type": "step/end",
+      "seq": 62,
+      "time": 1796124724061,
+      "data": {
+        "turn": 6,
+        "step": 1
+      }
+    },
+    {
+      "type": "turn/end",
+      "seq": 63,
+      "time": 1796124724061,
+      "data": {
+        "turn": 6,
+        "reason": {
+          "kind": "completed"
+        }
+      }
+    }
+  ],
+  "admissions": [
+    [
+      4,
+      "b261b7c6-2089-465e-b15a-9ece5458d30b"
+    ],
+    [
+      5,
+      "1ea43614-4a8f-4d6e-92dd-9d7fb31862fc"
+    ],
+    [
+      6,
+      "8dfe43e1-19a1-4eb6-a98e-cd5f9478c562"
+    ]
+  ],
+  "modelMessageIds": [
+    [
+      "9177c623-a616-4bdb-ac8a-1817c9efe811",
+      "fd1e60bb-ef35-474a-8769-759709936873",
+      "b9c93fec-12a0-4dac-a7ca-9af84968859c",
+      "1372b13b-d6f1-437b-8a04-54f5c97a6c54",
+      "fefc1070-7696-4b15-9fbb-425e0bd4bec7",
+      "interrupted-tool-result-change-id-15",
+      "b261b7c6-2089-465e-b15a-9ece5458d30b"
+    ],
+    [
+      "9177c623-a616-4bdb-ac8a-1817c9efe811",
+      "fd1e60bb-ef35-474a-8769-759709936873",
+      "b9c93fec-12a0-4dac-a7ca-9af84968859c",
+      "1372b13b-d6f1-437b-8a04-54f5c97a6c54",
+      "fefc1070-7696-4b15-9fbb-425e0bd4bec7",
+      "interrupted-tool-result-change-id-15",
+      "b261b7c6-2089-465e-b15a-9ece5458d30b",
+      "50c2f00f-0f9d-48de-bb9c-7e3ed9614e38",
+      "38c19062-d164-4418-86db-2cb57e544672"
+    ],
+    [
+      "9177c623-a616-4bdb-ac8a-1817c9efe811",
+      "fd1e60bb-ef35-474a-8769-759709936873",
+      "b9c93fec-12a0-4dac-a7ca-9af84968859c",
+      "1372b13b-d6f1-437b-8a04-54f5c97a6c54",
+      "fefc1070-7696-4b15-9fbb-425e0bd4bec7",
+      "interrupted-tool-result-change-id-15",
+      "b261b7c6-2089-465e-b15a-9ece5458d30b",
+      "50c2f00f-0f9d-48de-bb9c-7e3ed9614e38",
+      "38c19062-d164-4418-86db-2cb57e544672",
+      "cc38c4bd-3854-4310-b9a6-5bf1e1d8617f",
+      "1ea43614-4a8f-4d6e-92dd-9d7fb31862fc"
+    ],
+    [
+      "9177c623-a616-4bdb-ac8a-1817c9efe811",
+      "fd1e60bb-ef35-474a-8769-759709936873",
+      "b9c93fec-12a0-4dac-a7ca-9af84968859c",
+      "1372b13b-d6f1-437b-8a04-54f5c97a6c54",
+      "fefc1070-7696-4b15-9fbb-425e0bd4bec7",
+      "interrupted-tool-result-change-id-15",
+      "b261b7c6-2089-465e-b15a-9ece5458d30b",
+      "50c2f00f-0f9d-48de-bb9c-7e3ed9614e38",
+      "38c19062-d164-4418-86db-2cb57e544672",
+      "cc38c4bd-3854-4310-b9a6-5bf1e1d8617f",
+      "1ea43614-4a8f-4d6e-92dd-9d7fb31862fc",
+      "f1d5af23-faf0-4c93-b992-5c50b18c43c7",
+      "8dfe43e1-19a1-4eb6-a98e-cd5f9478c562"
+    ]
+  ],
+  "external": [
+    {
+      "id": "durable-experiment",
+      "call": "change-id",
+      "name": "change"
+    }
+  ],
+  "ends": [
+    [
+      4,
+      "completed"
+    ],
+    [
+      5,
+      "completed"
+    ],
+    [
+      6,
+      "completed"
+    ]
+  ]
+}

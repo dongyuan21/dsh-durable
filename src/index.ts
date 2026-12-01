@@ -5,8 +5,11 @@ import type { ProjectionHandle } from '@deepseek-ai/dsh-session-projection'
 import type {} from '@deepseek-ai/dsh-session-persistence'
 import type {} from '@deepseek-ai/dsh-tools'
 import { recoveryProjection, type CallFact, type CheckedCall, type RecoveryState } from './projection.js'
+import { installWakeHooks, wakeQueued, type WakeDecision } from './wake.js'
 
 export type { CallFact, CheckedCall } from './projection.js'
+export type { Continuation } from './continuation.js'
+export type { WakeDecision } from './wake.js'
 export type Verifier = (fact: Readonly<CallFact & { sessionId: SessionId; turn: number }>,
   signal: AbortSignal) => Promise<'applied' | 'absent' | 'unknown'>
 export type Decision =
@@ -25,6 +28,7 @@ export default class Durable extends Service {
 
   protected async [Service.init]() {
     this.projection = await this.ctx.sessionProjections.register(recoveryProjection)
+    installWakeHooks(this.ctx)
     this.ctx.tools.guard(exec => {
       if (exec.agent && this.projection.stateOf(exec.agent.session).inContinuation
         && this.ctx.agents.turnBoundaryOf(exec.agent.session).openTurnStartSeq !== null) {
@@ -38,6 +42,11 @@ export default class Durable extends Service {
   /** Inspect a caller-owned live agent after agents.resume(). Detached copy for the caller. */
   inspect(id: SessionId): Readonly<RecoveryState> {
     return structuredClone(this.projection.stateOf(this.requireAgent(id).session))
+  }
+
+  /** Wake a parked review by its original message ID. Later queued turns may also run. */
+  wakeQueuedContinuation(id: SessionId, messageId: string): Promise<WakeDecision> {
+    return wakeQueued(this.ctx, this.requireAgent(id), messageId)
   }
 
   /** Admit one text-only review of an explicitly named, repaired turn. */

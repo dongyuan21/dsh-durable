@@ -14,7 +14,7 @@ npm test
 npm run test:pack
 ```
 
-`npm test` 编译插件，并检查正式发布包的 API 类型，然后执行 9 个测试。需要另存一次完整运行的事件时使用下列命令。它只在指定目录写出证据，不会覆盖交付时的 `results/`。
+`npm test` 编译插件、检查正式发布包的 API 类型，并执行 21 个测试。以下命令将本次运行的原始事件写入单独目录。
 
 ```sh
 DSH_EVIDENCE=runs/my-evidence npm test
@@ -58,6 +58,36 @@ try {
 | `ineligible` | Turn 已变更、正常关闭，或被检查的是中断的续接轮次本身。 |
 | `state-changed` | 核验期间会话新增了事件，应重新检查。 |
 | 运行中或已有 maintenance、写租约冲突、持久化失败 | 异常向上传递。写入报错后重新加载并核对原生日志，再决定是否重试。 |
+
+### 唤醒已入队的续接消息
+
+如果进程在续接消息被领取后、首个 `step/start` 之前退出，DSH 冷启动会把它放回队首。宿主用首次投递的消息 ID 请求唤醒。插件从队列中核对来源和 ID。驱动启动后也会按顺序处理后面的普通输入。宿主应在整个处理期间保持插件挂载。
+
+```ts
+const result = await ctx.durable.wakeQueuedContinuation(sessionId, originalMessageId)
+if (result === 'wake-requested') {
+  await handle.agent.whenIdle()
+  await ctx.sessions.flush(handle.agent.session)
+  // 用 originalMessageId 定位 user/message，再检查所属 Turn 的 turn/end。
+}
+```
+
+`not-at-head` 表示当前队首与该续接消息不符，消息已完成时也会返回此值。`pending-steering` 表示尚有 next-step 输入，`state-changed` 表示等待持久化期间发生了并发编辑。这三种返回值都保留当时的排队内容。实现会在原生 Inbox 日志中留下控制标记。故障窗口和三组实测结果见 [A6 唤醒实验](docs/inbox-wake.md)。
+
+### 重启后查明上一次续接的结果
+
+取得 `agents.resume()` 返回的 handle 后读取 `ctx.durable.inspect(sessionId).latestContinuation`。即使调用方在收到提交回执前退出，也可以从此处找回最近一次续接的 `messageId` 和原 `interruptedTurn`。查询只读取原生事件投影。
+
+| `status` | 宿主处理 |
+|---|---|
+| 无记录（`latestContinuation === null`） | 若原业务 Turn 中断，按上面的核验流程首次提交。 |
+| `queued` | 核对原业务 Turn 和消息 ID。队首是目标且允许执行后续 FIFO 输入时，调用 `wakeQueuedContinuation`。 |
+| `claimed`、`step-started`、`admitted` | 当前读取的是尚未收尾的执行，等待或观察所属 Turn。 |
+| `completed` | 原 ID 已进入历史且所属 Turn 正常完成。可通过 `assistantMessageSeq` 查阅该 Turn 已记录的最后一条助手消息。 |
+| `needs-review` | 核对 `stepStartSeq`、`userMessageSeq`、`assistantMessageSeq` 和 `endReason`。有回答记录时先读取原内容，保留业务方对下一次模型请求的决定权。 |
+| `discarded` | 原输入被取消或替换，遵循该操作。 |
+
+三个 Step 内故障点、旧版检查点回放和修复细节见 [A8 续接状态实验](docs/continuation-status.md)。
 
 ## 工程内容
 

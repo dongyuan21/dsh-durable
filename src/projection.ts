@@ -2,6 +2,7 @@ import { z } from 'zod'
 import type { ProjectionDefinition } from '@deepseek-ai/dsh-session-projection'
 import { TOOL_NOT_STARTED, TOOL_OUTCOME_UNKNOWN } from '@deepseek-ai/dsh-session'
 import type {} from '@deepseek-ai/dsh-agent'
+import { continuationSchema, foldContinuation } from './continuation.js'
 
 const tool = z.object({
   step: z.number(), callId: z.string(), name: z.string(), arguments: z.string(),
@@ -17,31 +18,31 @@ declare module '@deepseek-ai/dsh-llm' {
 }
 const state = z.object({
   turn: z.number(), interrupted: z.boolean(), inContinuation: z.boolean(),
-  lastSubmitted: z.number(), calls: z.array(tool),
+  lastSubmitted: z.number(), calls: z.array(tool), latestContinuation: continuationSchema.nullable(),
 })
 export type RecoveryState = z.infer<typeof state>
 
 export const recoveryProjection: ProjectionDefinition<'dsh-durable.recovery', RecoveryState> = {
   key: 'dsh-durable.recovery',
-  stateVersion: 1,
+  stateVersion: 2,
   stateSchema: state,
-  init: () => ({ turn: 0, interrupted: false, inContinuation: false, lastSubmitted: 0, calls: [] }),
+  init: () => ({ turn: 0, interrupted: false, inContinuation: false, lastSubmitted: 0, calls: [], latestContinuation: null }),
   apply(previous, event) {
+    const latest = foldContinuation(previous.latestContinuation, previous.turn, event)
+    const state = latest === previous.latestContinuation ? previous : { ...previous, latestContinuation: latest }
     switch (event.type) {
       case 'turn/start':
-        return { ...previous, turn: event.data.turn, interrupted: false, inContinuation: false, calls: [] }
+        return { ...state, turn: event.data.turn, interrupted: false, inContinuation: false, calls: [] }
       case 'turn/end':
-        return { ...previous, interrupted: event.data.reason.kind === 'interrupted' }
+        return { ...state, interrupted: event.data.reason.kind === 'interrupted' }
       case 'agent/inbox/spliced': {
-        let last = previous.lastSubmitted
-        for (const { source } of event.data.inserted) {
-          if (source.kind === 'dsh-durable') last = Math.max(last, source.interruptedTurn)
-        }
-        return last === previous.lastSubmitted ? previous : { ...previous, lastSubmitted: last }
+        if (state === previous || !latest) return state
+        return { ...state, lastSubmitted: Math.max(state.lastSubmitted, latest.interruptedTurn),
+          inContinuation: state.inContinuation || (latest.status === 'claimed' && latest.turn === state.turn) }
       }
       case 'user/message':
         return event.data.source.kind === 'dsh-durable'
-          ? { ...previous, inContinuation: true } : previous
+          ? { ...state, inContinuation: true } : state
       case 'assistant/message': {
         const calls: CallFact[] = []
         for (const block of event.data.message.content) {
@@ -50,19 +51,19 @@ export const recoveryProjection: ProjectionDefinition<'dsh-durable.recovery', Re
             outcome: 'requested',
           })
         }
-        return calls.length ? { ...previous, calls: [...previous.calls, ...calls] } : previous
+        return calls.length ? { ...state, calls: [...state.calls, ...calls] } : state
       }
       case 'tool/call':
-        return outcome(previous, event.data.step, event.data.callId, 'started')
+        return outcome(state, event.data.step, event.data.callId, 'started')
       case 'tool/result': {
-        if (event.surfaceOp !== 'append') return previous
+        if (event.surfaceOp !== 'append') return state
         const { step, message, error } = event.data
         const status = error?.code === TOOL_OUTCOME_UNKNOWN ? 'unknown'
           : error?.code === TOOL_NOT_STARTED ? 'not-started'
           : message.isError ? 'error' : 'recorded'
-        return outcome(previous, step, message.source.callId, status)
+        return outcome(state, step, message.source.callId, status)
       }
-      default: return previous
+      default: return state
     }
   },
 }

@@ -1,33 +1,55 @@
 npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
 
-> dsh-durable@0.1.0 test:pack
+> dsh-durable@0.1.1 test:pack
 > npm run build && node tests/packed.mjs
 
 npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
 
-> dsh-durable@0.1.0 build
+> dsh-durable@0.1.1 build
 > tsc -p tsconfig.json
 
 npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
 {
   "package": "dsh-durable",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "files": [
     "README.md",
     "cordis.patch.yml",
+    "dist/continuation.d.ts",
+    "dist/continuation.js",
     "dist/index.d.ts",
     "dist/index.js",
     "dist/projection.d.ts",
     "dist/projection.js",
+    "dist/wake.d.ts",
+    "dist/wake.js",
+    "docs/continuation-status.md",
     "docs/engineering-report.md",
+    "docs/inbox-wake.md",
     "docs/recovery-extension.md",
     "icon.svg",
     "locale/en.json",
     "locale/zh.json",
-    "package.json"
+    "package.json",
+    "results/A1-model.json",
+    "results/A2-tool.json",
+    "results/A3-parallel.json",
+    "results/A4-parallel-error.json",
+    "results/A5-inbox.json",
+    "results/A6-plugin-wake.json",
+    "results/A6-real-input.json",
+    "results/A6-repeat-crash.json",
+    "results/A6-third-crash.json",
+    "results/A7-race.json",
+    "results/A8-review-after-answer.json",
+    "results/A8-review-before-message.json",
+    "results/A8-review-in-model.json",
+    "results/B-live-control.json",
+    "results/B-steer.json"
   ],
-  "sha512": "sha512-WmDHlBmb6JrR+4j8vqo+0nlC+qqcj6iycYSlgzFYZcY5qo6h1bmMnJu/7QfQTcV0ETpDmYMvGJvfOci2b9HZ4g==",
+  "sha512": "sha512-Y185E0bbzGfirb9DzWh51EaEH6g0pXeEnhLXiqXbGBMQoFk9ZjULKfB9jStpYVT2PeVXGnn0K3xUxsCkHh6Njw==",
   "loadedFromTarball": true,
   "serviceRead": true,
+  "wakeApiCalled": true,
   "unloaded": true
 }

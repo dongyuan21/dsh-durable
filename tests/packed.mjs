@@ -24,6 +24,12 @@ try {
   const patch = parseEntryYaml(await readFile(join(pkg,manifest.dsh.bundle.patch),'utf8'))
   const { data: entries } = applyEntryPatches([],patch, message => { throw Error(message) })
   assert.deepEqual(entries.map(e=>e.name),['dsh-durable'])
+  for (const name of ['inbox-wake', 'engineering-report', 'continuation-status']) {
+    const doc = await readFile(join(pkg, 'docs', name + '.md'), 'utf8')
+    for (const [, path] of doc.matchAll(/\]\(\.\.\/(results\/[^)]+\.json)\)/g)) {
+      JSON.parse(await readFile(join(pkg, path), 'utf8'))
+    }
+  }
   const {ctx} = await host(join(dir,'sessions'), () => textAnswer('ready'), {mountDurable:false})
   try {
     await ctx.plugin(Loader,{baseUrl})
@@ -35,11 +41,13 @@ try {
     assert.equal(installed.moduleNamespace.default, expectedClass)
     const {agent, dispose} = await ctx.agents.create({sessionId:id,agentOptions:route})
     assert.equal(ctx.durable.inspect(agent.id).turn,0)
+    assert.equal(ctx.durable.inspect(agent.id).latestContinuation, null)
+    assert.equal(await ctx.durable.wakeQueuedContinuation(agent.id, 'no-pending-review'), 'not-at-head')
     await ctx.loader.remove(row)
     await ctx.loader.await()
     assert.equal(ctx.get('durable'),undefined)
     await dispose()
     console.log(JSON.stringify({package:pack.name,version:pack.version,files:pack.files.map(f=>f.path),
-      sha512:pack.integrity, loadedFromTarball:true, serviceRead:true, unloaded:true},null,2))
+      sha512:pack.integrity, loadedFromTarball:true, serviceRead:true, wakeApiCalled:true, unloaded:true},null,2))
   } finally { await ctx.fiber.dispose() }
 } finally { await rm(dir,{recursive:true,force:true}) }
