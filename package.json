@@ -1,9 +1,8 @@
 {
-  "name": "dsh-durable",
-  "version": "0.1.1",
-  "private": true,
+  "name": "@dongyuan21/dsh-durable",
+  "version": "0.1.2",
   "type": "module",
-  "description": "Verified, tool-guarded continuation of interrupted DeepSeek Harness sessions.",
+  "description": "Crash recovery for DeepSeek Harness sessions. A Cordis plugin inspired by Pi Durable that checks tool receipts and resumes work in a new turn.",
   "engines": {
     "node": ">=24",
     "dsh": "0.2.3-alpha.3"
@@ -26,7 +25,8 @@
     "README.md",
     "docs",
     "results/A*.json",
-    "results/B*.json"
+    "results/B*.json",
+    "README.zh-CN.md"
   ],
   "dsh": {
     "bundle": {
@@ -67,5 +67,25 @@
     "@types/node": "24.19.4",
     "typescript": "5.9.3",
     "zod": "4.6.6"
+  },
+  "keywords": [
+    "deepseek-harness",
+    "dsh-plugin",
+    "cordis",
+    "session-recovery",
+    "durable-execution",
+    "pi-durable",
+    "tool-calls"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dongyuan21/dsh-durable.git"
+  },
+  "homepage": "https://github.com/dongyuan21/dsh-durable#readme",
+  "bugs": {
+    "url": "https://github.com/dongyuan21/dsh-durable/issues"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }

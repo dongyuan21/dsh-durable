@@ -1,7 +1,7 @@
 import { appendFile, readFile } from 'node:fs/promises'
 import assert from 'node:assert/strict'
 import { join } from 'node:path'
-import Durable from 'dsh-durable'
+import Durable from '@dongyuan21/dsh-durable'
 import { host, id, route, registerTool, prompt, park, textAnswer, callTools } from './host.mjs'
 
 const [dir, mode] = process.argv.slice(2)

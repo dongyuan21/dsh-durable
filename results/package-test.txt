@@ -1,19 +1,20 @@
 npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
 
-> dsh-durable@0.1.1 test:pack
+> @dongyuan21/dsh-durable@0.1.2 test:pack
 > npm run build && node tests/packed.mjs
 
 npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
 
-> dsh-durable@0.1.1 build
+> @dongyuan21/dsh-durable@0.1.2 build
 > tsc -p tsconfig.json
 
 npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
 {
-  "package": "dsh-durable",
-  "version": "0.1.1",
+  "package": "@dongyuan21/dsh-durable",
+  "version": "0.1.2",
   "files": [
     "README.md",
+    "README.zh-CN.md",
     "cordis.patch.yml",
     "dist/continuation.d.ts",
     "dist/continuation.js",
@@ -25,6 +26,13 @@ npm warn Unknown env config "http-proxy". This will stop working in the next maj
     "dist/wake.js",
     "docs/continuation-status.md",
     "docs/engineering-report.md",
+    "docs/figures/crash-windows-en.png",
+    "docs/figures/crash-windows-zh.png",
+    "docs/figures/pi-durable-design-en.png",
+    "docs/figures/pi-durable-design-zh.png",
+    "docs/figures/tool-crash-en.png",
+    "docs/figures/tool-crash-zh.png",
+    "docs/host-api.zh-CN.md",
     "docs/inbox-wake.md",
     "docs/recovery-extension.md",
     "icon.svg",
@@ -47,7 +55,7 @@ npm warn Unknown env config "http-proxy". This will stop working in the next maj
     "results/B-live-control.json",
     "results/B-steer.json"
   ],
-  "sha512": "sha512-Y185E0bbzGfirb9DzWh51EaEH6g0pXeEnhLXiqXbGBMQoFk9ZjULKfB9jStpYVT2PeVXGnn0K3xUxsCkHh6Njw==",
+  "sha512": "sha512-ms4oBukdob7WRmTg64EmPKdjQizoHZ3n63yDCWVx+i9sG++IF9fEq6xd6FW7UrrGA6pKNb98EW2MRprFUbyotw==",
   "loadedFromTarball": true,
   "serviceRead": true,
   "wakeApiCalled": true,

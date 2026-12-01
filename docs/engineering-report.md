@@ -20,7 +20,7 @@
 
 编码前已在空 Cordis Context 中加载实际发布的 LLM、SessionStore、SessionProjection、SystemPrompt、Tools、NativeToolRegistry、AgentRegistry、AgentLoop、JSONL 和检查点插件，确认 `agents.resume`、`sessionPersistence.open`、`tools.execute` 和 `sessions.flush` 存在。DSH 和 Pi 用独立本地副本只读查阅。运行时代码、类型检查和实验依赖均使用发布包；模型适配器和带回执的工具是测试夹具。原对话指定的五类测试场景均有记录。
 
-[DSH 发布页](https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.2.3-alpha.3) · [原项目对齐记录](https://chatgpt.com/share/6b0e951e-be00-83e8-b1d2-86f00f131be1)
+[DSH 发布页](https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.2.3-alpha.3)
 
 ## 从两份 Pi 资料提取了什么
 

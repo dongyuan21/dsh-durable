@@ -1,0 +1,67 @@
+# Cordis 宿主 API
+
+
+```ts
+// ctx 为已经装载插件及依赖的 Cordis Context，sessionId 为 DSH SessionId。
+// 此示例假设调用方取得中断会话的写租约，尚无其他活跃 handle。
+const handle = await ctx.agents.resume({ resumeSessionId: sessionId })
+try {
+  const before = ctx.durable.inspect(sessionId)
+  if (before.interrupted) {
+    const decision = await ctx.durable.continueInterrupted(sessionId, before.turn)
+    if (decision.kind === 'requires-verification') {
+      // 业务宿主根据工具自己的权威回执核验，然后以同一 turn 再次调用。
+      // 核验器签名和结果见下表。没有可靠证据时保持待核验。
+      console.log(decision.calls)
+    } else if (decision.kind === 'submitted') {
+      await handle.agent.whenIdle()
+      await ctx.sessions.flush(handle.agent.session)
+      // 按 decision.messageId 关联 user/message，再读取该 Turn 的 turn/end。
+    }
+  }
+} finally {
+  await handle.dispose()
+}
+```
+
+宿主已持有该会话的 agent 时可直接调用 `ctx.durable`。调用参数中的 `expectedTurn` 应来自发起恢复的请求；重试时复用同一值。业务核验器的签名是 `(fact, signal) => Promise<'applied' | 'absent' | 'unknown'>`。输入含 Session、Turn、Step、callId、工具名及原始参数。调用方根据工具业务幂等键查询外部回执；通用插件无法从一条错误结果断定外部系统发生了什么。测试的追加式文件模拟外部服务回执。核验通过只授权汇总，后续写操作需要另一个正常工作轮次。
+
+| 返回值或异常 | 宿主应如何解释 |
+|---|---|
+| `submitted` | 原生 Inbox 已接纳续接消息，返回消息 ID；该 Turn 最终结果由原生事件给出。 |
+| `requires-verification` | 列出尚无可靠结论的调用。可重复只读核验。 |
+| `pending-input` | Inbox 中已有用户输入或恢复的 claim，交由宿主处理原消息。 |
+| `already-submitted` | 原生日志已有这个 Turn 的续接入队记录，即使回复尚未产生。 |
+| `ineligible` | Turn 已变更、正常关闭，或被检查的是中断的续接轮次本身。 |
+| `state-changed` | 核验期间会话新增了事件，应重新检查。 |
+| 运行中或已有 maintenance、写租约冲突、持久化失败 | 异常向上传递。写入报错后重新加载并核对原生日志，再决定是否重试。 |
+
+### 唤醒已入队的续接消息
+
+如果进程在续接消息被领取后、首个 `step/start` 之前退出，DSH 冷启动会把它放回队首。宿主用首次投递的消息 ID 请求唤醒。插件从队列中核对来源和 ID。驱动启动后也会按顺序处理后面的普通输入。宿主应在整个处理期间保持插件挂载。
+
+```ts
+const result = await ctx.durable.wakeQueuedContinuation(sessionId, originalMessageId)
+if (result === 'wake-requested') {
+  await handle.agent.whenIdle()
+  await ctx.sessions.flush(handle.agent.session)
+  // 用 originalMessageId 定位 user/message，再检查所属 Turn 的 turn/end。
+}
+```
+
+`not-at-head` 表示当前队首与该续接消息不符，消息已完成时也会返回此值。`pending-steering` 表示尚有 next-step 输入，`state-changed` 表示等待持久化期间发生了并发编辑。这三种返回值都保留当时的排队内容。实现会在原生 Inbox 日志中留下控制标记。故障窗口和三组实测结果见 [A6 唤醒实验](docs/inbox-wake.md)。
+
+### 重启后查明上一次续接的结果
+
+取得 `agents.resume()` 返回的 handle 后读取 `ctx.durable.inspect(sessionId).latestContinuation`。即使调用方在收到提交回执前退出，也可以从此处找回最近一次续接的 `messageId` 和原 `interruptedTurn`。查询只读取原生事件投影。
+
+| `status` | 宿主处理 |
+|---|---|
+| 无记录（`latestContinuation === null`） | 若原业务 Turn 中断，按上面的核验流程首次提交。 |
+| `queued` | 核对原业务 Turn 和消息 ID。队首是目标且允许执行后续 FIFO 输入时，调用 `wakeQueuedContinuation`。 |
+| `claimed`、`step-started`、`admitted` | 当前读取的是尚未收尾的执行，等待或观察所属 Turn。 |
+| `completed` | 原 ID 已进入历史且所属 Turn 正常完成。可通过 `assistantMessageSeq` 查阅该 Turn 已记录的最后一条助手消息。 |
+| `needs-review` | 核对 `stepStartSeq`、`userMessageSeq`、`assistantMessageSeq` 和 `endReason`。有回答记录时先读取原内容，保留业务方对下一次模型请求的决定权。 |
+| `discarded` | 原输入被取消或替换，遵循该操作。 |
+
+三个 Step 内故障点、旧版检查点回放和修复细节见 [A8 续接状态实验](docs/continuation-status.md)。

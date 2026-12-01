@@ -14,7 +14,7 @@ await mkdir(parent, {recursive:true})
 const dir = await mkdtemp(join(parent, 'packed-'))
 try {
   const [pack] = JSON.parse(execFileSync('npm', ['pack', '--json', '--pack-destination', dir], {encoding:'utf8'}))
-  const pkg = join(dir, 'node_modules', 'dsh-durable')
+  const pkg = join(dir, 'node_modules', pack.name)
   await mkdir(pkg, {recursive:true})
   execFileSync('tar', ['-xzf', join(dir,pack.filename), '-C',pkg,'--strip-components=1'])
   const manifest = JSON.parse(await readFile(join(pkg,'package.json'),'utf8'))
@@ -23,7 +23,7 @@ try {
   await writeFile(join(dir,'package.json'), '{"name":"durable-test-consumer","private":true,"type":"module"}')
   const patch = parseEntryYaml(await readFile(join(pkg,manifest.dsh.bundle.patch),'utf8'))
   const { data: entries } = applyEntryPatches([],patch, message => { throw Error(message) })
-  assert.deepEqual(entries.map(e=>e.name),['dsh-durable'])
+  assert.deepEqual(entries.map(e=>e.name),[manifest.name])
   for (const name of ['inbox-wake', 'engineering-report', 'continuation-status']) {
     const doc = await readFile(join(pkg, 'docs', name + '.md'), 'utf8')
     for (const [, path] of doc.matchAll(/\]\(\.\.\/(results\/[^)]+\.json)\)/g)) {

@@ -1,34 +1,34 @@
 npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
 
-> dsh-durable@0.1.1 test
+> @dongyuan21/dsh-durable@0.1.2 test
 > npm run build && tsc -p tests/tsconfig.json && node --test tests/*.test.mjs
 
 npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
 
-> dsh-durable@0.1.1 build
+> @dongyuan21/dsh-durable@0.1.2 build
 > tsc -p tsconfig.json
 
-✔ A8 review-before-message: recover the disposition without another model request (610.953895ms)
-✔ A8 review-in-model: recover the disposition without another model request (642.210938ms)
-✔ A8 review-after-answer: recover the disposition without another model request (579.180679ms)
-✔ A8 review tracking follows native queue edits, cancellation and a completed delivery (37.667584ms)
-✔ A8 a completed empty turn cannot mark a claimed but filtered review as completed (19.590683ms)
-✔ A1: model crash, same session, one guarded continuation and durable deduplication (358.521945ms)
-✔ A2: result unknown after effect, read-only reconciliation, no repeat execution (286.431697ms)
-✔ A3: parallel siblings, held result and undispatched exclusive call (252.164951ms)
-✔ A4: a parallel tool throwing after its effect does not erase sibling success (355.29669ms)
-✔ A5: preexisting pending input remains parked and keeps its original identity (276.333559ms)
-✔ B: cold resume closes turn 1 step 2 before setup; steer from idle enters turn 2 step 1 (322.186067ms)
-✔ A6: crash after durable admission before the new step does not enqueue the same follow-up twice (550.629193ms)
-✔ B control: live request retry stays in step 1 and live steering enters step 2 of turn 1 (21.272933ms)
-✔ A7: racing recovery and normal input cannot insert a second follow-up (285.522672ms)
-✔ A6-plugin-wake: a parked review keeps its identity and FIFO position (610.842738ms)
-✔ A6-third-crash: a parked review keeps its identity and FIFO position (890.876102ms)
-✔ A6-real-input: a parked review keeps its identity and FIFO position (582.017692ms)
-✔ A6 wake refuses an unrelated head, parked steering and a concurrent edit at the flush barrier (20.153156ms)
-✔ A6 wake target canceled before claim; replacement input: none (18.088867ms)
-✔ A6 wake target canceled before claim; replacement input: steering (20.808172ms)
-✔ A6 wake target canceled before claim; replacement input: pre-step (22.318187ms)
+✔ A8 review-before-message: recover the disposition without another model request (627.045165ms)
+✔ A8 review-in-model: recover the disposition without another model request (643.472876ms)
+✔ A8 review-after-answer: recover the disposition without another model request (640.537482ms)
+✔ A8 review tracking follows native queue edits, cancellation and a completed delivery (34.396221ms)
+✔ A8 a completed empty turn cannot mark a claimed but filtered review as completed (14.610167ms)
+✔ A1: model crash, same session, one guarded continuation and durable deduplication (351.955542ms)
+✔ A2: result unknown after effect, read-only reconciliation, no repeat execution (283.859421ms)
+✔ A3: parallel siblings, held result and undispatched exclusive call (404.074261ms)
+✔ A4: a parallel tool throwing after its effect does not erase sibling success (305.305077ms)
+✔ A5: preexisting pending input remains parked and keeps its original identity (279.085926ms)
+✔ B: cold resume closes turn 1 step 2 before setup; steer from idle enters turn 2 step 1 (266.670823ms)
+✔ A6: crash after durable admission before the new step does not enqueue the same follow-up twice (496.784443ms)
+✔ B control: live request retry stays in step 1 and live steering enters step 2 of turn 1 (23.138202ms)
+✔ A7: racing recovery and normal input cannot insert a second follow-up (245.633648ms)
+✔ A6-plugin-wake: a parked review keeps its identity and FIFO position (671.577214ms)
+✔ A6-third-crash: a parked review keeps its identity and FIFO position (934.041624ms)
+✔ A6-real-input: a parked review keeps its identity and FIFO position (641.735596ms)
+✔ A6 wake refuses an unrelated head, parked steering and a concurrent edit at the flush barrier (15.148794ms)
+✔ A6 wake target canceled before claim; replacement input: none (15.662268ms)
+✔ A6 wake target canceled before claim; replacement input: steering (15.581295ms)
+✔ A6 wake target canceled before claim; replacement input: pre-step (18.797664ms)
 ℹ tests 21
 ℹ suites 0
 ℹ pass 21
@@ -36,4 +36,4 @@ npm warn Unknown env config "http-proxy". This will stop working in the next maj
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 2952.433384
+ℹ duration_ms 2923.194062

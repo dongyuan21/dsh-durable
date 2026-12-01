@@ -9,7 +9,7 @@ import * as Policy from '@deepseek-ai/dsh-session-checkpoint-policy'
 import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
 import Tools from '@deepseek-ai/dsh-tools'
 import * as Native from '@deepseek-ai/dsh-tool-registry-native'
-import Durable from 'dsh-durable'
+import Durable from '@dongyuan21/dsh-durable'
 
 export const id = 'durable-experiment'
 export const route = { provider: 'fixture', model: 'scripted' }

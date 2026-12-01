@@ -3,8 +3,8 @@
 import type { Context } from '@deepseek-ai/cordis'
 import type { Agent, ResumeAgentOptions } from '@deepseek-ai/dsh-agent'
 import type { SessionId } from '@deepseek-ai/dsh-session'
-import type {} from 'dsh-durable'
-import type { Continuation } from 'dsh-durable'
+import type {} from '@dongyuan21/dsh-durable'
+import type { Continuation } from '@dongyuan21/dsh-durable'
 export function check(ctx: Context, agent: Agent, id: SessionId) {
   const resume: ResumeAgentOptions = { resumeSessionId: id }
   void ctx.agents.resume(resume)

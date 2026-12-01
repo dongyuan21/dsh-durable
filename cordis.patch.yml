@@ -1,4 +1,4 @@
 - insert:
     - id: dsh-durable
-      name: dsh-durable
+      name: '@dongyuan21/dsh-durable'
       config: {}
